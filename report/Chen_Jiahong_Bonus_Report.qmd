@@ -212,7 +212,7 @@ For humans, I also subtracted each person's original total from that person's mo
 
 # Results
 
-Table 1 summarizes the ratings from `r nrow(human)` human rounds and `r nrow(agent)` AI trials. The AI gave higher mean totals than the human players on all eight builds, averaging `r fmt(mean(agent$total))` out of 30 across builds compared with `r fmt(mean(human$total))` for people.
+For each game version, Table 1 gives the average ratings from six human players and five independent AI trials. The last column lists the five individual AI totals in trial order. The AI gave higher mean totals than the human players on all eight builds, averaging `r fmt(mean(agent$total))` out of 30 across builds compared with `r fmt(mean(human$total))` for people.
 
 ```{r}
 #| label: ratings-table
@@ -225,7 +225,9 @@ for (game in names(original)) {
     ai_means <- means("AI", game, condition)
     game_label <- if (condition == "Original") game else ""
     letter <- if (condition == "Original") original[[game]] else setdiff(c("A", "B"), original[[game]])
-    cells <- c(game_label, paste0(condition, " (", letter, ")"), fmt(human_means), fmt(ai_means))
+    trials <- agent[agent$game == game & agent$condition == condition, ]
+    trial_totals <- paste(trials$total[order(trials$id)], collapse = ", ")
+    cells <- c(game_label, paste0(condition, " (", letter, ")"), fmt(human_means), fmt(ai_means), trial_totals)
     rows <- c(rows, paste0("  ", paste0("[", cells, "]", collapse = ", "), ","))
   }
 }
@@ -233,20 +235,20 @@ cat("```{=typst}\n",
     "#figure(\n",
     "  [#set text(size: 9.5pt)\n",
     "   #table(\n",
-    "    columns: (1.6fr, 1.5fr, 0.9fr, 0.9fr, 0.9fr, 1fr, 0.9fr, 0.9fr, 0.9fr, 1fr),\n",
-    "    align: (left, left, right, right, right, right, right, right, right, right),\n",
+    "    columns: (1.4fr, 1.5fr, 0.8fr, 0.8fr, 0.8fr, 0.9fr, 0.8fr, 0.8fr, 0.8fr, 0.9fr, 2.3fr),\n",
+    "    align: (left, left, right, right, right, right, right, right, right, right, center),\n",
     "    stroke: none, inset: (x: 2pt, y: 3.1pt),\n",
     "    table.hline(stroke: 0.65pt),\n",
     "    table.header(table.cell(colspan: 2)[],\n",
-    "      table.cell(colspan: 4, align: center)[*Human players*],\n",
-    "      table.cell(colspan: 4, align: center)[*AI trials*],\n",
+    "      table.cell(colspan: 4, align: center)[*Human players (n = 6)*],\n",
+    "      table.cell(colspan: 5, align: center)[*AI trials (n = 5)*],\n",
     "      [*Game*], [*Version*], [*Eng.*], [*Func.*], [*Cont.*], [*Total*],\n",
-    "      [*Eng.*], [*Func.*], [*Cont.*], [*Total*]),\n",
+    "      [*Eng.*], [*Func.*], [*Cont.*], [*Total*], [*Trial totals*]),\n",
     "    table.hline(stroke: 0.4pt),\n",
     paste(rows, collapse = "\n"), "\n",
     "    table.hline(stroke: 0.65pt),\n",
     "  )], kind: table, supplement: [Table],\n",
-    "  caption: [Mean engagement, functionality, willingness to continue, and total score.],\n",
+    "  caption: [Mean engagement, functionality, willingness to continue, and total score. Individual AI totals are out of 30.],\n",
     ")\n```\n", sep = "")
 ```
 
@@ -285,7 +287,7 @@ cat("```{=typst}\n#figure(\n",
     sep = "")
 ```
 
-In Water Sort, the animated pour raised the mean total from 21.67 to 22.17 for people and from 24.80 to 25.00 for the AI. The small human gain masks a wider spread in Table 2. Four players rated the animation one to three points higher, one gave both versions the same total, and one rated the animation five points lower.
+In Water Sort, the animated pour raised the mean total from 21.67 to 22.17 for people and from 24.80 to 25.00 for the AI. Four original AI trials scored 25 and one scored 24. All five trials of the animated pour scored 25. The small human gain masks a wider spread in Table 2. Four players rated the animation one to three points higher, one gave both versions the same total, and one rated the animation five points lower.
 
 Adding symbols to Gem Match lowered the human mean from 22.67 to 21.50, while the AI mean rose from 23.40 to 24.00. Four players scored the marked gems lower and two gave identical totals. Three of the decreases were one point each, and the fourth was four points.
 
