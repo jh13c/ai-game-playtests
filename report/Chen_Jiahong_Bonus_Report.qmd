@@ -212,7 +212,7 @@ For humans, I also subtracted each person's original total from that person's mo
 
 # Results
 
-Table 1 gives the mean ratings from `r nrow(human)` human rounds and `r nrow(agent)` formal AI trials. The letter beside each version matches the playtest files. AI mean totals exceeded human mean totals on all eight builds. Across builds, the AI averaged `r fmt(mean(agent$total))` out of 30 and people averaged `r fmt(mean(human$total))`. The gap was widest on original Retroban, with means of 26.60 for the AI and 21.17 for people.
+Table 1 summarizes the ratings from `r nrow(human)` human rounds and `r nrow(agent)` AI trials. The AI gave higher mean totals than the human players on all eight builds, averaging `r fmt(mean(agent$total))` out of 30 across builds compared with `r fmt(mean(human$total))` for people.
 
 ```{r}
 #| label: ratings-table
@@ -285,11 +285,13 @@ cat("```{=typst}\n#figure(\n",
     sep = "")
 ```
 
-Water Sort and Retroban both gained half a point in the human mean, despite different individual experiences. Four people scored the Water Sort animation higher, one tied, and one dropped five points. In Retroban, five totals tied and one rose three points. Gem Match and 2048 showed more consistent directions. Nobody scored the symbol-marked gems higher overall, and nobody scored the sliding tiles lower overall.
+In Water Sort, the animated pour raised the mean total from 21.67 to 22.17 for people and from 24.80 to 25.00 for the AI. The small human gain masks a wider spread in Table 2. Four players rated the animation one to three points higher, one gave both versions the same total, and one rated the animation five points lower.
 
-All five AI trials of modified Water Sort produced a total of 25. The original received four scores of 25 and one of 24. A single point in one session therefore accounts for the entire 0.20-point difference between the two AI means. The Retroban means tied even though the individual scores varied. Original totals ranged from 25 to 27, and modified totals ranged from 26 to 27. A tie between averages need not mean that every session gave the same score.
+Adding symbols to Gem Match lowered the human mean from 22.67 to 21.50, while the AI mean rose from 23.40 to 24.00. Four players scored the marked gems lower and two gave identical totals. Three of the decreases were one point each, and the fourth was four points.
 
-The project's H01–H06 rating exports contain individual category scores and play order. The formal evaluation's *Trial ratings.csv* records the AI scores, stopping reasons, and transcript paths. The accompanying Quarto source includes the anonymized scores and calculates both tables.
+Sliding tiles in 2048 produced the largest human gain of the four games. The human mean rose from 23.50 to 25.17, with functionality showing the largest increase, from 8.00 to 9.17. The AI mean also rose, from 26.60 to 27.00. Four players scored the sliding tiles two or three points higher, and the other two gave the versions equal totals.
+
+In Retroban, the arrow pad raised the human mean from 21.17 to 21.67. The AI mean was 26.60 for both versions. Although the human mean rose by the same half point as in Water Sort, five Retroban players gave the versions equal totals. One player's three-point increase accounted for the entire difference.
 
 # Human–AI comparison
 
