@@ -1,0 +1,12 @@
+{
+  "game": "Gem Match",
+  "version": "B",
+  "status": "played",
+  "engagement": 8,
+  "functionality": 8,
+  "continue_playing": 7,
+  "total": 23,
+  "stop_reason": "round_goal",
+  "move_and_result": "On the last move, I clicked the green gem in row 4, column 3, then the blue gem directly below it. That completed a horizontal match of three blue gems. Score rose from 1000 to 1030, Moves went from 1 to 0, and the game displayed “Out of moves! Press New Board.”",
+  "functionality_notes": "The selection outline made two-click swaps easy to follow, and the counters updated immediately. My first drag only selected the gem where I released the mouse, so I needed another click to complete the swap."
+}

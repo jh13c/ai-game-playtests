@@ -1,0 +1,307 @@
+---
+title: "Human and AI Playtests of Four Puzzle Games"
+author: "Jiahong Chen"
+format:
+  typst:
+    papersize: us-letter
+    margin: {x: 1in, top: 0.78in, bottom: 0.8in}
+    mainfont: New Computer Modern
+    fontsize: 11pt
+    number-sections: true
+    section-numbering: "1"
+    page-numbering: "1"
+execute:
+  echo: false
+  warning: false
+knitr:
+  opts_chunk:
+    dev: pdf
+---
+
+<!--
+Rebuild with: quarto render Chen_Jiahong_Bonus_Report.qmd
+Alternatively, open this file in RStudio and choose Render.
+Requires Quarto with Typst support, R, knitr, and rmarkdown.
+All scores needed for the tables are embedded below, so the file can be moved.
+
+Sources at the repository root:
+  data/raw/human/H01-ratings-4.csv and H02-ratings.csv through H06-ratings.csv
+  evaluation/human/human_orders.json
+  evaluation/ai/Trial ratings.csv
+  evaluation/ai/Formal study manifest.json
+The trial CSV identifies the specific transcripts and prompts behind the observations.
+For T40 the formal score comes from attempt 2, after a service interruption.
+-->
+
+```{r}
+#| label: recorded-scores
+#| include: false
+# Human round records retain play order. AI records retain trial ID and attempt.
+scores <- read.csv(text = "audience,id,game,version,round,attempt,stop_reason,engagement,functionality,continue_playing
+Human,H01,Gem Match,B,1,,,9,9,9
+Human,H01,Gem Match,A,2,,,9,8,9
+Human,H01,2048,B,3,,,9,9,9
+Human,H01,2048,A,4,,,9,7,9
+Human,H01,Retroban,B,5,,,8,8,8
+Human,H01,Retroban,A,6,,,8,8,8
+Human,H01,Water Sort,A,7,,,9,9,9
+Human,H01,Water Sort,B,8,,,9,10,9
+Human,H02,Water Sort,A,1,,,7,9,7
+Human,H02,Water Sort,B,2,,,8,9,8
+Human,H02,Retroban,A,3,,,7,9,6
+Human,H02,Retroban,B,4,,,6,9,7
+Human,H02,2048,B,5,,,6,9,5
+Human,H02,2048,A,6,,,5,8,4
+Human,H02,Gem Match,A,7,,,5,8,4
+Human,H02,Gem Match,B,8,,,5,8,4
+Human,H03,Water Sort,A,1,,,6,6,6
+Human,H03,Water Sort,B,2,,,7,7,7
+Human,H03,Retroban,A,3,,,7,7,7
+Human,H03,Retroban,B,4,,,7,7,7
+Human,H03,2048,A,5,,,7,7,7
+Human,H03,2048,B,6,,,8,8,8
+Human,H03,Gem Match,B,7,,,8,7,8
+Human,H03,Gem Match,A,8,,,8,7,8
+Human,H04,Gem Match,A,1,,,8,8,8
+Human,H04,Gem Match,B,2,,,9,9,10
+Human,H04,Water Sort,B,3,,,6,4,3
+Human,H04,Water Sort,A,4,,,6,7,5
+Human,H04,Retroban,B,5,,,7,8,6
+Human,H04,Retroban,A,6,,,8,8,8
+Human,H04,2048,A,7,,,10,10,10
+Human,H04,2048,B,8,,,10,10,10
+Human,H05,Retroban,A,1,,,7,7,6
+Human,H05,Retroban,B,2,,,7,7,6
+Human,H05,Water Sort,B,3,,,8,9,7
+Human,H05,Water Sort,A,4,,,8,7,7
+Human,H05,2048,B,5,,,8,10,8
+Human,H05,2048,A,6,,,8,8,8
+Human,H05,Gem Match,A,7,,,7,7,7
+Human,H05,Gem Match,B,8,,,7,8,7
+Human,H06,2048,A,1,,,8,8,8
+Human,H06,2048,B,2,,,8,9,7
+Human,H06,Retroban,B,3,,,6,7,6
+Human,H06,Retroban,A,4,,,6,7,6
+Human,H06,Water Sort,B,5,,,7,8,7
+Human,H06,Water Sort,A,6,,,8,7,7
+Human,H06,Gem Match,B,7,,,7,6,6
+Human,H06,Gem Match,A,8,,,7,6,5
+AI,T01,Gem Match,B,,1,round_goal,8,9,7
+AI,T02,Gem Match,A,,1,round_goal,8,9,7
+AI,T03,Gem Match,B,,1,round_goal,8,9,7
+AI,T04,2048,B,,1,round_goal,8,9,9
+AI,T05,Water Sort,B,,1,round_goal,8,9,8
+AI,T06,Gem Match,B,,1,round_goal,8,8,7
+AI,T07,2048,A,,1,round_goal,8,10,9
+AI,T08,Retroban,A,,1,round_goal,9,9,8
+AI,T09,Water Sort,B,,1,round_goal,8,9,8
+AI,T10,Water Sort,A,,1,round_goal,8,9,8
+AI,T11,Gem Match,A,,1,round_goal,8,9,7
+AI,T12,2048,A,,1,round_goal,9,9,9
+AI,T13,Water Sort,A,,1,round_goal,8,9,8
+AI,T14,Retroban,B,,1,round_goal,9,9,9
+AI,T15,2048,A,,1,round_goal,9,9,9
+AI,T16,2048,A,,1,round_goal,8,9,9
+AI,T17,Retroban,B,,1,round_goal,8,9,8
+AI,T18,Gem Match,B,,1,round_goal,8,8,7
+AI,T19,Gem Match,A,,1,round_goal,8,9,7
+AI,T20,Gem Match,A,,1,round_goal,8,8,7
+AI,T21,Retroban,A,,1,round_goal,9,9,9
+AI,T22,Retroban,A,,1,round_goal,9,9,9
+AI,T23,Water Sort,A,,1,round_goal,8,9,8
+AI,T24,2048,B,,1,round_goal,9,9,9
+AI,T25,Retroban,B,,1,round_goal,9,9,9
+AI,T26,2048,B,,1,round_goal,9,9,9
+AI,T27,Retroban,B,,1,round_goal,9,9,9
+AI,T28,Water Sort,A,,1,round_goal,8,9,8
+AI,T29,2048,B,,1,round_goal,9,10,9
+AI,T30,Retroban,B,,1,round_goal,9,9,9
+AI,T31,Retroban,A,,1,round_goal,9,9,8
+AI,T32,Water Sort,A,,1,round_goal,7,9,8
+AI,T33,Water Sort,B,,1,round_goal,8,9,8
+AI,T34,Water Sort,B,,1,round_goal,8,9,8
+AI,T35,Water Sort,B,,1,round_goal,8,9,8
+AI,T36,Gem Match,A,,1,round_goal,8,9,8
+AI,T37,2048,B,,1,round_goal,9,9,9
+AI,T38,2048,A,,1,round_goal,8,9,9
+AI,T39,Retroban,A,,1,time_limit,9,9,9
+AI,T40,Gem Match,B,,2,round_goal,8,8,7", stringsAsFactors = FALSE)
+```
+
+```{r}
+#| label: summarize
+#| include: false
+original <- c("Water Sort" = "A", "Gem Match" = "B", "2048" = "A", "Retroban" = "B")
+items <- c("engagement", "functionality", "continue_playing")
+scores$condition <- ifelse(scores$version == original[scores$game], "Original", "Modified")
+scores$total <- rowSums(scores[items])
+measures <- c(items, "total")
+human <- subset(scores, audience == "Human")
+agent <- subset(scores, audience == "AI")
+
+stopifnot(all(scores[items] >= 1 & scores[items] <= 10),
+          nrow(human) == 48L, nrow(agent) == 40L,
+          !anyDuplicated(human[c("id", "game", "version")]), !anyDuplicated(agent$id),
+          all(table(human$game, human$condition) == 6L),
+          all(table(agent$game, agent$condition) == 5L))
+ordered <- human[order(human$id, human$round), ]
+first <- ordered[!duplicated(ordered[c("id", "game")]), ]
+stopifnot(all(table(first$game, first$condition) == 3L))
+
+means <- function(group, game, condition) {
+  rows <- scores$audience == group & scores$game == game & scores$condition == condition
+  colMeans(scores[rows, measures, drop = FALSE])
+}
+change <- function(group, game, measure = "total") {
+  means(group, game, "Modified")[[measure]] - means(group, game, "Original")[[measure]]
+}
+paired_change <- function(game, measure = "total") {
+  originals <- human[human$game == game & human$condition == "Original", ]
+  modified <- human[human$game == game & human$condition == "Modified", ]
+  changes <- modified[[measure]][match(originals$id, modified$id)] - originals[[measure]]
+  setNames(changes, originals$id)
+}
+fmt <- function(x) sprintf("%.2f", x)
+```
+
+```{=typst}
+#set par(leading: 0.60em, spacing: 0.95em, justify: true)
+#show heading.where(level: 1): set text(size: 14pt)
+```
+
+# Abstract {.unnumbered}
+
+Can an AI playtester choose the game version that people prefer? Six people played both versions of four puzzle games. A separate AI evaluator played five independent trials per version. Both groups gave higher mean totals to an animated pour in Water Sort and sliding tiles in 2048. They favored opposite versions of Gem Match. In Retroban, the AI means tied and one participant accounted for the entire human gain. The largest human improvement was in 2048 functionality. The AI gave the two versions identical functionality scores on average.
+
+# Game modifications
+
+Each experiment changed one feature in a playable browser game. Two changes made movement visible, one added a cue for recognizing matches, and one added a way to control the game. All comparisons used the same rules and scoring within a game. I asked two questions about each change. Did people and the AI give the higher total to the same version? When they agreed on the version, did the same aspect of play account for the gain?
+
+**Water Sort.** Players sort colored liquid by selecting a source tube and then a destination. In the original, they can tell that a pour succeeded by inspecting the tubes after the move. The modified version adds a 560-millisecond stream in the color of the transferred liquid. The stream connects the two tubes, so a player can follow a transfer even when its endpoints are several tubes apart. The question was whether seeing that path made a successful move easier to understand.
+
+**Gem Match.** Players swap adjacent gems to form matches. The original gems share one shape and differ by color. In the modified version, each color also carries a distinct symbol, such as a star or a triangle. Either cue can identify a match. Both versions allow 20 moves, keeping the move budget constant while testing whether a second visual cue helps players recognize patterns.
+
+**2048.** A player moves numbered tiles across a grid and combines equal values. The original displays the resulting arrangement immediately. In the modification, tiles slide for 240 milliseconds. When two tiles merge, their original values travel into the destination cell before the sum appears. A player can follow which pair produced a new tile, particularly when one move makes two merges.
+
+**Retroban.** Players steer a character through a maze and push crates onto goals. The modified board adds four clickable or tappable arrows below the puzzle. Each press attempts one ordinary step or push. The existing keyboard controls are available in both versions. The benefit of the new pad could therefore depend on how a player chooses to move.
+
+{{< pagebreak >}}
+
+# Experimental procedure
+
+**Human A/B test.** The recruitment criteria called for six people other than the investigator who had never played either supplied version. Participants H01 through H06 each played all eight builds. For each game, a seeded random draw assigned three participants to the original first and three to the modified version first. Each person played the two versions of a game consecutively, and the order of the four games was shuffled for that person. The survey identified the builds by A/B letters. After each round, players selected three ratings before proceeding to the next game file.
+
+**Independent AI trials.** I used OpenAI Codex to implement the modifications. For evaluation, *gpt-6.2-astra* played one assigned build per fresh Codex session, with default reasoning and a clean Chrome browser context. Playwright sent mouse and keyboard inputs and returned screenshots. After a successful input the model saw two intermediate frames and the current screen, giving it a chance to observe brief animations. Five sessions played each of the eight builds. Earlier responses and gameplay history were excluded from each new session.
+
+**Prompt and stopping rule.** The agent was asked to play manually from the visible interface, leave autoplay off, and avoid inspecting source code. Its response had to give three scores, describe an actual move and the visible result, and identify a functionality strength and drawback if it observed both. Both groups were asked to stop at the game-specific goal or four minutes after the first interaction, whichever came first.
+
+- In Water Sort and Retroban, the goal was to clear the opening level.
+- In Gem Match, the round ended when the opening board ran out of moves.
+- In 2048, the endpoint was 20 moves on the opening 4 × 4 board or game end.
+
+**Scores and comparisons.** After each round, raters scored engagement, functionality, and willingness to continue playing on integer scales from 1 to 10. Engagement measured how well the round held interest. Functionality concerned the controls and feedback. Willingness to continue asked whether the rater would keep playing that version. The three ratings contributed equally to a total from 3 to 30. A group's preference was defined by its higher mean total for a game.
+
+For humans, I also subtracted each person's original total from that person's modified total. This preserves the pairing when a participant tends to score every game high or low. AI sessions each played one version, so the corresponding AI difference compares two independent five-trial means. An agent's willingness to continue was a judgment given at the stopping point. The experiment did not measure how long either group would keep playing voluntarily.
+
+**Trial inclusion.** Of the 40 scored AI trials, 39 reached the round goal. Modified Retroban trial T39 reached the time limit and counted because the agent had played the assigned game. The first attempt at Gem Match trial T40 experienced a model-service delay longer than the remaining play window. The decision to repeat the slot was recorded before either response was available. Only the fresh session's score entered the formal results.
+
+{{< pagebreak >}}
+
+# Results
+
+Table 1 gives the mean ratings from `r nrow(human)` human rounds and `r nrow(agent)` formal AI trials. The letter beside each version matches the playtest files. AI mean totals exceeded human mean totals on all eight builds. Across builds, the AI averaged `r fmt(mean(agent$total))` out of 30 and people averaged `r fmt(mean(human$total))`. The gap was widest on original Retroban, with means of 26.60 for the AI and 21.17 for people.
+
+```{r}
+#| label: ratings-table
+#| output: asis
+# The columns are grouped by audience. Ratings are rounded only for display.
+rows <- character()
+for (game in names(original)) {
+  for (condition in c("Original", "Modified")) {
+    human_means <- means("Human", game, condition)
+    ai_means <- means("AI", game, condition)
+    game_label <- if (condition == "Original") game else ""
+    letter <- if (condition == "Original") original[[game]] else setdiff(c("A", "B"), original[[game]])
+    cells <- c(game_label, paste0(condition, " (", letter, ")"), fmt(human_means), fmt(ai_means))
+    rows <- c(rows, paste0("  ", paste0("[", cells, "]", collapse = ", "), ","))
+  }
+}
+cat("```{=typst}\n",
+    "#figure(\n",
+    "  [#set text(size: 9.5pt)\n",
+    "   #table(\n",
+    "    columns: (1.6fr, 1.5fr, 0.9fr, 0.9fr, 0.9fr, 1fr, 0.9fr, 0.9fr, 0.9fr, 1fr),\n",
+    "    align: (left, left, right, right, right, right, right, right, right, right),\n",
+    "    stroke: none, inset: (x: 2pt, y: 3.1pt),\n",
+    "    table.hline(stroke: 0.65pt),\n",
+    "    table.header(table.cell(colspan: 2)[],\n",
+    "      table.cell(colspan: 4, align: center)[*Human players*],\n",
+    "      table.cell(colspan: 4, align: center)[*AI trials*],\n",
+    "      [*Game*], [*Version*], [*Eng.*], [*Func.*], [*Cont.*], [*Total*],\n",
+    "      [*Eng.*], [*Func.*], [*Cont.*], [*Total*]),\n",
+    "    table.hline(stroke: 0.4pt),\n",
+    paste(rows, collapse = "\n"), "\n",
+    "    table.hline(stroke: 0.65pt),\n",
+    "  )], kind: table, supplement: [Table],\n",
+    "  caption: [Mean engagement, functionality, willingness to continue, and total score.],\n",
+    ")\n```\n", sep = "")
+```
+
+
+**How often did individual players agree?** Table 2 shows each person's change in total score. Positive values favor the modification and zeros indicate ties. Bold participant values identify the three people who played the original first in each game.
+
+```{r}
+#| label: paired-totals
+#| output: asis
+people <- sort(unique(human$id))
+signed <- function(x, digits) {
+  ifelse(x == 0, formatC(0, format = "f", digits = digits),
+         sprintf(paste0("%+.", digits, "f"), x))
+}
+rows <- vapply(names(original), function(game) {
+  deltas <- paired_change(game)[people]
+  player_values <- signed(deltas, 0)
+  original_first <- people %in% first$id[first$game == game & first$condition == "Original"]
+  player_values[original_first] <- paste0("*", player_values[original_first], "*")
+  cells <- c(game, player_values, signed(mean(deltas), 2),
+             signed(change("AI", game), 2))
+  paste0("[", cells, "]", collapse = ", ")
+}, character(1))
+headers <- c("Game", people, "Human mean", "AI mean")
+cat("```{=typst}\n#figure(\n",
+    "  [#set text(size: 9.5pt)\n",
+    "   #table(columns: (1.55fr, 0.65fr, 0.65fr, 0.65fr, 0.65fr, 0.65fr, 0.65fr, 1.2fr, 1fr),\n",
+    "    align: (left, right, right, right, right, right, right, right, right),\n",
+    "    stroke: none, inset: (x: 2pt, y: 3.1pt),\n",
+    "    table.hline(stroke: 0.65pt),\n",
+    "    table.header(", paste0("[*", headers, "*]", collapse = ", "), "),\n",
+    "    table.hline(stroke: 0.4pt),\n",
+    paste0(rows, ",", collapse = "\n"), "\n    table.hline(stroke: 0.65pt),\n",
+    "  )], kind: table, supplement: [Table],\n",
+    "  caption: [Change in total score, modified minus original.],\n)\n```\n",
+    sep = "")
+```
+
+Water Sort and Retroban both gained half a point in the human mean, despite different individual experiences. Four people scored the Water Sort animation higher, one tied, and one dropped five points. In Retroban, five totals tied and one rose three points. Gem Match and 2048 showed more consistent directions. Nobody scored the symbol-marked gems higher overall, and nobody scored the sliding tiles lower overall.
+
+**Variation across AI trials.** The five modified Water Sort trials all produced a total of 25. The original received four scores of 25 and one of 24. A single point in one session therefore accounts for the entire 0.20-point difference between the two AI means. The Retroban means tied even though the individual scores varied. Original totals ranged from 25 to 27, and modified totals ranged from 26 to 27. A tie between averages need not mean that every session gave the same score.
+
+The project's H01–H06 rating exports contain individual category scores and play order. The formal evaluation's *Trial ratings.csv* records the AI scores, stopping reasons, and transcript paths. The accompanying Quarto source includes the anonymized scores and calculates both tables.
+
+{{< pagebreak >}}
+
+# Human–AI comparison
+
+**Water Sort.** The animated pour raised the human mean total by `r fmt(change("Human","Water Sort"))` points and the AI mean by `r fmt(change("AI","Water Sort"))`. Willingness to continue was flat in both groups. All three people who played the original first gave the animation a higher total. Of the three who saw the animation first, one rated it higher, one tied, and one rated it lower. The AI's notes help explain the small difference. In T10 (original) and T35 (modified), the agent could recognize a finished tube by its green outline but had to judge the depth of a single-color band by eye. Showing where liquid went did little to distinguish its layers once it settled.
+
+**Gem Match.** The AI favored the marked gems by `r fmt(change("AI","Gem Match"))` points. All five modified trials reported that symbols helped the agent spot matches. In T02, it described swapping an orange square with a pink circle to complete both a row and a column. Its first drag had merely highlighted a gem, so it still had to discover the two-click swap. Four humans scored the marked board lower and two tied. Their mean functionality and willingness to continue each fell by 0.50. The symbols may have added little for players already matching by color. The survey collected ratings only, so the human explanation remains open.
+
+**2048.** Both groups favored sliding tiles, but the category behind that preference differed. Functionality rose for `r sum(paired_change("2048","functionality") > 0)` of 6 people. The sixth gave both builds 10. The mean human functionality gain of `r fmt(change("Human","2048","functionality"))` accounted for most of the `r fmt(change("Human","2048"))`-point total gain. Seeing both tiles travel into a merge offers a plausible explanation. AI functionality averaged 9.20 for both builds. T12 and T26 both described responsive keys and similar pale colors for the 2 and 4 tiles. The AI's `r fmt(change("AI","2048"))`-point gain came entirely from engagement.
+
+**Retroban.** The added arrow pad had little effect on the average player in this sample. One participant raised engagement by one point and willingness to continue by two. The AI averaged 26.60 on each version and used keyboard arrows extensively in all five modified trials. T22 completed the puzzle with an upward keypress after using Undo to recover from a misplaced push. Its complaint concerned the unlabeled Undo icon. A keyboard-based trial offers little evidence about how useful the added buttons would be to someone playing by touch.
+
+# Limitations
+
+Six people and five trials per version of one model support descriptive comparisons. Balanced order gives each version an equal chance to be played first, but a player can still learn a strategy on the first round and use it on the second. Water Sort, Gem Match, and 2048 also draw random boards, so two rounds can differ in difficulty. The AI saw sampled frames with motion enabled. Human motion settings and input devices were unrecorded, and a four-minute round measures only first impressions.
+
+The model's gameplay notes identified specific problems that a designer could inspect, such as indistinguishable liquid layers or an unclear Undo icon. Its scores were less reliable for choosing which version people would prefer. Across these four changes, following the AI totals alone would have selected the Gem Match design that none of the six participants scored higher.

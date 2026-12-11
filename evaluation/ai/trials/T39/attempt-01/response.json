@@ -1,0 +1,12 @@
+{
+  "game": "Retroban",
+  "version": "A",
+  "status": "played",
+  "engagement": 9,
+  "functionality": 9,
+  "continue_playing": 9,
+  "total": 27,
+  "stop_reason": "time_limit",
+  "move_and_result": "I pressed Up to push a crate from the lower green goal onto the upper one. The crate moved up one square, and my character stood on the lower goal.",
+  "functionality_notes": "Undo let me recover a crate after I pushed it against the bottom wall. The toolbar icons had no visible text labels, so I had to infer which one would undo the push."
+}

@@ -1,0 +1,12 @@
+{
+  "game": "Gem Match",
+  "version": "A",
+  "status": "played",
+  "engagement": 8,
+  "functionality": 8,
+  "continue_playing": 7,
+  "total": 23,
+  "stop_reason": "round_goal",
+  "move_and_result": "On my last move, I clicked the orange square in the second row, then the purple star immediately to its left. The swap lined up three purple stars vertically in the second column. Score rose from 1250 to 1340, Moves fell from 1 to 0, and the board displayed “Out of moves! Press New Board.”",
+  "functionality_notes": "The colors and symbols made matches easy to spot, and a white outline showed which gem I had selected. My first drag only selected a gem, so I had to discover the two-click swap by trying it."
+}

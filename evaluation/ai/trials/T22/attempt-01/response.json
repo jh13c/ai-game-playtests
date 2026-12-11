@@ -1,0 +1,12 @@
+{
+  "game": "Retroban",
+  "version": "A",
+  "status": "played",
+  "engagement": 9,
+  "functionality": 9,
+  "continue_playing": 9,
+  "total": 27,
+  "stop_reason": "round_goal",
+  "move_and_result": "I pressed ArrowUp to push the last crate onto the green goal directly below the first crate. The “Level complete” dialog appeared and reported 64 moves.",
+  "functionality_notes": "The arrow keys moved one square per press, and Undo let me recover from pushing a crate one square too far. The toolbar icons had no visible text labels, so I had to infer which one was Undo."
+}

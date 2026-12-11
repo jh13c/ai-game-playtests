@@ -1,0 +1,12 @@
+{
+  "game": "2048",
+  "version": "B",
+  "status": "played",
+  "engagement": 9,
+  "functionality": 9,
+  "continue_playing": 9,
+  "total": 27,
+  "stop_reason": "round_goal",
+  "move_and_result": "I pressed Right when the top row read 2, 2, 8, 8. Both pairs merged, leaving a 4 beside a 16 in the top-right corner. The score rose from 28 to 48.",
+  "functionality_notes": "The arrow keys responded consistently, and the move counter made it easy to stop at 20 with a score of 84. The pale 2 and 4 tiles were close in color, so I relied on their numerals to tell them apart."
+}

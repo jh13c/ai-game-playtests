@@ -1,0 +1,12 @@
+{
+  "game": "2048",
+  "version": "A",
+  "status": "played",
+  "engagement": 8,
+  "functionality": 10,
+  "continue_playing": 9,
+  "total": 27,
+  "stop_reason": "round_goal",
+  "move_and_result": "I pressed Down to merge the two 2s in the rightmost column into a 4 in the bottom-right corner. The score rose from 84 to 88, and the move counter reached 20.",
+  "functionality_notes": "The arrow keys responded consistently. Tile colors made merges easy to follow, and the visible move counter made it easy to stop on time."
+}

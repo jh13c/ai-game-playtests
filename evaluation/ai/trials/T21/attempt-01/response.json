@@ -1,0 +1,12 @@
+{
+  "game": "Retroban",
+  "version": "A",
+  "status": "played",
+  "engagement": 9,
+  "functionality": 9,
+  "continue_playing": 9,
+  "total": 27,
+  "stop_reason": "round_goal",
+  "move_and_result": "I pressed ArrowUp to push the second crate onto the green goal directly below the first crate. The “Level complete” dialog appeared and reported 88 moves.",
+  "functionality_notes": "The arrow keys moved one tile at a time, and Undo let me recover from pushing a crate one tile too far. The dark gray move counter was hard to read against the charcoal background."
+}

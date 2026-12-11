@@ -1,0 +1,124 @@
+--- a/water-sort/index.html
++++ b/water-sort/index.html
+@@ -59,6 +59,10 @@
+     transition: transform .16s cubic-bezier(.3,.75,.4,1), border-color .16s;
+   }
+   .tube.sel { transform: translateY(-10px); border-color: rgba(255,255,255,.6); }
++  #pour-stream {
++    position: absolute; inset: 0; width: 100%; height: 100%;
++    pointer-events: none; z-index: 3;
++  }
+   .tube.done { border-color: rgba(120,235,160,.75); box-shadow: 0 0 0 2px rgba(120,235,160,.22); }
+   .tube.nope { animation: nope .3s ease; }
+   @keyframes nope { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-5px)} 75%{transform:translateX(5px)} }
+@@ -144,6 +148,7 @@
+ <h1 class="wg-sr-only" data-i18n="game.water-sort" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">Water Sort</h1>
+ 
+ <div class="panel" id="panel">
++  <canvas id="pour-stream" aria-hidden="true" hidden></canvas>
+   <div class="topbar">
+     <div class="stat"><small data-i18n="waterSort.hudLevel">LEVEL</small><span id="hud-level">1</span></div>
+     <div class="stat"><small data-i18n="waterSort.hudMoves">MOVES</small><span id="hud-moves">0</span></div>
+@@ -198,6 +203,8 @@
+ 
+   var panel = document.getElementById('panel');
+   var tubesEl = document.getElementById('tubes');
++  var pourCanvas = document.getElementById('pour-stream');
++  var pourFrame = 0;
+   var stuckEl = document.getElementById('stuck');
+   var footerEl = document.querySelector('.footer');
+ 
+@@ -485,7 +492,69 @@
+   var overOverlay = document.getElementById('over-overlay');
+   var won = false;
+ 
++  function clearPourStream() {
++    cancelAnimationFrame(pourFrame);
++    pourCanvas.hidden = true;
++  }
++
++  function showPourStream(from, to, color) {
++    clearPourStream();
++    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
++    var ctx = pourCanvas.getContext('2d');
++    if (!ctx) return;
++    pourCanvas.hidden = false;
++    var bounds = pourCanvas.getBoundingClientRect();
++    var source = tubesEl.children[from].getBoundingClientRect();
++    var target = tubesEl.children[to].getBoundingClientRect();
++    var ratio = window.devicePixelRatio || 1;
++    pourCanvas.width = Math.ceil(bounds.width * ratio);
++    pourCanvas.height = Math.ceil(bounds.height * ratio);
++    ctx.scale(ratio, ratio);
++    var width = Math.max(5, Math.min(10, source.width * 0.14));
++    var ceiling = panel.querySelector('.topbar').getBoundingClientRect().bottom - bounds.top + width / 2 + 1;
++    var startX = source.left + source.width / 2 - bounds.left;
++    var endX = target.left + target.width / 2 - bounds.left;
++    var startY = Math.max(ceiling, source.top - bounds.top + 10);
++    var lipY = Math.max(ceiling, target.top - bounds.top + 7);
++    var surface = slotEls[to][tubes[to].length + countPourable(tubes, from, to) - 1];
++    var endY = Math.max(lipY, surface.getBoundingClientRect().top - bounds.top + 3);
++    var lift = Math.min(58, 26 + Math.abs(endX - startX) * 0.12);
++    var controlY = Math.max(ceiling, Math.min(startY, lipY) - lift);
++    var arcLength = Math.max(1, Math.hypot(endX - startX, lipY - startY));
++    var arcShare = arcLength / (arcLength + endY - lipY);
++    var startTime = performance.now();
++    ctx.lineCap = 'round';
++    ctx.lineJoin = 'round';
++
++    function draw(now) {
++      var progress = Math.min(1, (now - startTime) / 560);
++      if (progress >= 1) { clearPourStream(); return; }
++      var head = Math.min(1, progress / 0.46);
++      var tail = Math.max(0, (progress - 0.60) / 0.40);
++      ctx.clearRect(0, 0, bounds.width, bounds.height);
++      ctx.beginPath();
++      for (var i = 0; i <= 32; i++) {
++        var t = tail + (head - tail) * i / 32;
++        var u = Math.min(1, t / arcShare);
++        var x = startX + (endX - startX) * (1 - (1 - u) * (1 - u));
++        var y = (1 - u) * (1 - u) * startY + 2 * (1 - u) * u * controlY + u * u * lipY;
++        if (t > arcShare) y = lipY + (endY - lipY) * (t - arcShare) / (1 - arcShare);
++        if (i === 0) ctx.moveTo(x, y);
++        else ctx.lineTo(x, y);
++      }
++      ctx.strokeStyle = color;
++      ctx.lineWidth = width;
++      ctx.stroke();
++      ctx.strokeStyle = 'rgba(255,255,255,0.4)';
++      ctx.lineWidth = width * 0.24;
++      ctx.stroke();
++      pourFrame = requestAnimationFrame(draw);
++    }
++    pourFrame = requestAnimationFrame(draw);
++  }
++
+   function newLevel(lv) {
++    clearPourStream();
+     level = lv;
+     var g = generate(level);
+     tubes = g.state;
+@@ -500,6 +569,7 @@
+   }
+   function restart() {
+     if (!history.length) return;
++    clearPourStream();
+     tubes = history[0].map(function (t) { return t.slice(); });
+     history = []; sel = -1; moves = 0; won = false;
+     paint(); refreshHud(); refreshStuck();
+@@ -511,6 +581,7 @@
+   }
+   function undo() {
+     if (!history.length || won) return;
++    clearPourStream();
+     tubes = history.pop();
+     sel = -1; started = true;
+     if (moves > 0) moves--;
+@@ -527,6 +598,7 @@
+     }
+     if (sel === i) { sel = -1; paint(); return; }
+     if (canPour(tubes, sel, i)) {
++      showPourStream(sel, i, topRun(tubes[sel]).color);
+       history.push(tubes.map(function (t) { return t.slice(); }));
+       var n = applyPour(tubes, sel, i);
+       moves++;

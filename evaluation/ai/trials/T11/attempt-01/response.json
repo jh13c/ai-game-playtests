@@ -1,0 +1,12 @@
+{
+  "game": "Gem Match",
+  "version": "A",
+  "status": "played",
+  "engagement": 8,
+  "functionality": 9,
+  "continue_playing": 7,
+  "total": 24,
+  "stop_reason": "round_goal",
+  "move_and_result": "On my final move, I clicked the blue plus in the seventh column, then the red dot below it. Three blue pluses lined up across the second row from the bottom and cleared. Score went from 1070 to 1100, Moves went from 1 to 0, and the message read “Out of moves! Press New Board.”",
+  "functionality_notes": "The distinct symbols made matches easy to spot. When I tried a swap that made no match, the game explained why and preserved my move. Successful swaps all showed the same cascade message, which made it hard to tell how many matches had cleared."
+}

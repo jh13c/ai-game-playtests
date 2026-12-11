@@ -1,0 +1,11 @@
+{
+  "trial_id": "T40",
+  "attempt": 1,
+  "decision_utc": "2026-12-10T02:09:13.130224+00:00",
+  "service_event_utc": "2026-12-10T02:04:38.923581Z",
+  "last_screen_before_interruption": "frames/010.png",
+  "last_screen_elapsed_seconds": 42.451,
+  "reported_retry_delay_seconds": 336.0,
+  "disposition": "Retained technical interruption, excluded from formal means. Repeat the assigned slot in a fresh evaluator session.",
+  "explanation": "At 42.5 seconds of play, the model service reported a capacity error and imposed a 336-second retry delay. This prevented further input before the 240-second cap. The attempt was set aside before either Gem Match response for T40 was available."
+}

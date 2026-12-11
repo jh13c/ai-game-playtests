@@ -1,0 +1,12 @@
+{
+  "game": "Water Sort",
+  "version": "B",
+  "status": "played",
+  "engagement": 8,
+  "functionality": 9,
+  "continue_playing": 8,
+  "total": 25,
+  "stop_reason": "round_goal",
+  "move_and_result": "I clicked the third tube, then the fourth to pour the last red layer. The completion screen showed three stars and “Level 1 cleared in 9 moves”.",
+  "functionality_notes": "A green outline appeared as soon as I completed a tube, so I could see which colors were finished. Adjacent layers of the same color blended into one solid block, so I had to judge their quantity by height."
+}

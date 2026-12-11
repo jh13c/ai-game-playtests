@@ -1,0 +1,490 @@
+{
+  "phase": "formal",
+  "source": "The updated LLM packet archive and the organizer’s game-specific version key and checksum manifest.",
+  "model": "gpt-6.2-astra",
+  "browser": {
+    "name": "Google Chrome",
+    "version": "159.0.8154.58",
+    "locale": "en-US",
+    "reduced_motion": "no-preference",
+    "viewport_css_pixels": [
+      900,
+      940
+    ]
+  },
+  "evaluator_settings": "Fresh ephemeral GPT sessions with default model reasoning. Separate Chrome contexts. Each evaluator received one assigned prompt and played using ordinary mouse or keyboard inputs. Up to three sessions ran concurrently.",
+  "timer_seconds": 240,
+  "timer_start": "first ordinary game or scroll input",
+  "observations": "After each successful tool input the evaluator saw two intermediate screenshots followed by the full-size current screen. The same sampling schedule applied to all packets. Actual sample offsets are in the transcripts.",
+  "schedule": {
+    "T01": "Gem-Match-B.zip",
+    "T02": "Gem-Match-A.zip",
+    "T03": "Gem-Match-B.zip",
+    "T04": "2048-B.zip",
+    "T05": "Water-Sort-B.zip",
+    "T06": "Gem-Match-B.zip",
+    "T07": "2048-A.zip",
+    "T08": "Retroban-A.zip",
+    "T09": "Water-Sort-B.zip",
+    "T10": "Water-Sort-A.zip",
+    "T11": "Gem-Match-A.zip",
+    "T12": "2048-A.zip",
+    "T13": "Water-Sort-A.zip",
+    "T14": "Retroban-B.zip",
+    "T15": "2048-A.zip",
+    "T16": "2048-A.zip",
+    "T17": "Retroban-B.zip",
+    "T18": "Gem-Match-B.zip",
+    "T19": "Gem-Match-A.zip",
+    "T20": "Gem-Match-A.zip",
+    "T21": "Retroban-A.zip",
+    "T22": "Retroban-A.zip",
+    "T23": "Water-Sort-A.zip",
+    "T24": "2048-B.zip",
+    "T25": "Retroban-B.zip",
+    "T26": "2048-B.zip",
+    "T27": "Retroban-B.zip",
+    "T28": "Water-Sort-A.zip",
+    "T29": "2048-B.zip",
+    "T30": "Retroban-B.zip",
+    "T31": "Retroban-A.zip",
+    "T32": "Water-Sort-A.zip",
+    "T33": "Water-Sort-B.zip",
+    "T34": "Water-Sort-B.zip",
+    "T35": "Water-Sort-B.zip",
+    "T36": "Gem-Match-A.zip",
+    "T37": "2048-B.zip",
+    "T38": "2048-A.zip",
+    "T39": "Retroban-A.zip",
+    "T40": "Gem-Match-B.zip"
+  },
+  "packet_fingerprints": {
+    "2048-A": {
+      "game_sha256": "bc6f426b96cd540029115ef21b7f61853280bcbd6b9b76d8708e2a034ba4d845",
+      "prompt_sha256": "962ebf9e20a624393674f11199a200dc72007844e3c7b1516440025c97836adf",
+      "packet_sha256": "eb862be4f3b11db5d55c575c9c34e9d61af8bcd8b0df22eb5a28aa291ef2130f"
+    },
+    "2048-B": {
+      "game_sha256": "9de5be720a8bfe7ac08fde7760472346ce1a4acc3e66d2b5671dadb0fb8a7f2b",
+      "prompt_sha256": "c353da29b97e8be481a6c454e911e8e377064954762c9fad9d6ddbc0ce815995",
+      "packet_sha256": "4d84aff6d29e34484c2fb545293bdd1dfdfe9d47158c265dede3539239024a3c"
+    },
+    "Gem-Match-A": {
+      "game_sha256": "343732958c8e3932f0b37bd567247e6f8fee63da828ebd8799e1d15f1eac83ca",
+      "prompt_sha256": "1272cbadfafd391100382c0829e5db480621f72dd962e2a3cedd4d4fd8ebf459",
+      "packet_sha256": "12c50c0f108284f364a0f2aac136ce6ef5c1646f749a7343582f3bf06c57234e"
+    },
+    "Gem-Match-B": {
+      "game_sha256": "289cc14bb05b356d65204ab9b2ca483e7aaad9cb997fab8980f604c1547c0484",
+      "prompt_sha256": "489914b69817ecb33e113a11270cefc46a0410a8881830801c2dc4f3762d2a5d",
+      "packet_sha256": "d643327ebae1b9212ebd69928cb6878b6b23768367a94e5479ac749e54ca2d3c"
+    },
+    "Retroban-A": {
+      "game_sha256": "967b2f09bfb3960c0b5b7c05f5d233770c6d8d00d15b6339a5ac4da943891453",
+      "prompt_sha256": "ecf57e616bb6983acce89fc082223b71d02c9b82f21dba7fedacbf1da5990250",
+      "packet_sha256": "51a3c5a37ff5ed79c38d11f4409f599efff682a337f47437094ade4254493821"
+    },
+    "Retroban-B": {
+      "game_sha256": "8a3f0f0165991e5bcac5088e3fda94ddf72ede9a93813678d4e1afcdd456bcea",
+      "prompt_sha256": "731264c980c0b6ba1017ebf2c0a589b184045f3739ffeb19da53a1b5ddde5656",
+      "packet_sha256": "10ed63ab2de052119ecc8c1701f6f2e468cb589eb224cb0551b4d8b7621cef6e"
+    },
+    "Water-Sort-A": {
+      "game_sha256": "c9571d646ef223471863ecb63fc316000af649599f1181fafbd026af65da2598",
+      "prompt_sha256": "1d72980553773cbe46c2ec712a49a917b96cf266ed1c60b31604456c63205c6b",
+      "packet_sha256": "c70c01279fe66f9f9dbc684ec20dc36eb5d52a5d5ce64e4a127acfa0da225ba3"
+    },
+    "Water-Sort-B": {
+      "game_sha256": "9853bb9ec3848998131b455b13976ed585f4d610b4ab4f9279f495f4adf2ee95",
+      "prompt_sha256": "6ad68bd37b57e2cecbde44027b4cf96d7fe07fdcde161717de97d7812ed74688",
+      "packet_sha256": "64b84b83197f1c1b63d20d3e9bdccfced1a137d240e43f73aec3644c61ce65d3"
+    }
+  },
+  "original_letters": {
+    "2048": "A",
+    "Gem Match": "B",
+    "Retroban": "B",
+    "Water Sort": "A"
+  },
+  "changes": {
+    "2048": "Tiles slide for 240 ms. Merging values travel into the same cell before combining.",
+    "Gem Match": "Each gem color carries a distinct dark symbol. Both boards start with 20 moves.",
+    "Retroban": "A four-button directional pad below the board supports mouse or touch movement.",
+    "Water Sort": "A 560 ms curved stream shows the poured color flowing into the receiving tube."
+  },
+  "organizer_kit_sha256": "7ccace78fc777c3a075ebbbbbba8d00a6fca27692c75fe08bf3f9666b25b7cbf",
+  "data_scope": "Only new scored sessions from the formal round contribute to the version means.",
+  "scored_sessions": {
+    "T01": {
+      "chat_id": "01a25d9b-220d-72d2-b6c3-3051e6b4ad66",
+      "packet": "Gem-Match-B.zip",
+      "stop_reason": "round_goal",
+      "play_seconds": 81.7,
+      "transcript": "trials/T01/attempt-01/transcript.html",
+      "opening_screen": "trials/T01/attempt-01/frames/001.png",
+      "final_screen": "trials/T01/attempt-01/frames/021.png"
+    },
+    "T02": {
+      "chat_id": "01a25d9b-220e-72c1-9302-abc9dc2e5bd9",
+      "packet": "Gem-Match-A.zip",
+      "stop_reason": "round_goal",
+      "play_seconds": 100.3,
+      "transcript": "trials/T02/attempt-01/transcript.html",
+      "opening_screen": "trials/T02/attempt-01/frames/001.png",
+      "final_screen": "trials/T02/attempt-01/frames/041.png"
+    },
+    "T03": {
+      "chat_id": "01a25d9b-2202-7b31-ba74-a0a19fa935ea",
+      "packet": "Gem-Match-B.zip",
+      "stop_reason": "round_goal",
+      "play_seconds": 78.0,
+      "transcript": "trials/T03/attempt-01/transcript.html",
+      "opening_screen": "trials/T03/attempt-01/frames/001.png",
+      "final_screen": "trials/T03/attempt-01/frames/021.png"
+    },
+    "T04": {
+      "chat_id": "01a25d9c-aee9-7911-9831-0529cf38959f",
+      "packet": "2048-B.zip",
+      "stop_reason": "round_goal",
+      "play_seconds": 89.1,
+      "transcript": "trials/T04/attempt-01/transcript.html",
+      "opening_screen": "trials/T04/attempt-01/frames/001.png",
+      "final_screen": "trials/T04/attempt-01/frames/021.png"
+    },
+    "T05": {
+      "chat_id": "01a25d9c-bba8-7c01-83bf-d0471b9abad1",
+      "packet": "Water-Sort-B.zip",
+      "stop_reason": "round_goal",
+      "play_seconds": 38.7,
+      "transcript": "trials/T05/attempt-01/transcript.html",
+      "opening_screen": "trials/T05/attempt-01/frames/001.png",
+      "final_screen": "trials/T05/attempt-01/frames/011.png"
+    },
+    "T06": {
+      "chat_id": "01a25d9d-0495-75f1-b57b-0b3ee22f6aa1",
+      "packet": "Gem-Match-B.zip",
+      "stop_reason": "round_goal",
+      "play_seconds": 102.5,
+      "transcript": "trials/T06/attempt-01/transcript.html",
+      "opening_screen": "trials/T06/attempt-01/frames/001.png",
+      "final_screen": "trials/T06/attempt-01/frames/041.png"
+    },
+    "T07": {
+      "chat_id": "01a25d9d-aa08-7172-8a91-0c4a7077508f",
+      "packet": "2048-A.zip",
+      "stop_reason": "round_goal",
+      "play_seconds": 63.4,
+      "transcript": "trials/T07/attempt-01/transcript.html",
+      "opening_screen": "trials/T07/attempt-01/frames/001.png",
+      "final_screen": "trials/T07/attempt-01/frames/021.png"
+    },
+    "T08": {
+      "chat_id": "01a25d9e-61b3-7f73-a581-b263237f9150",
+      "packet": "Retroban-A.zip",
+      "stop_reason": "round_goal",
+      "play_seconds": 154.5,
+      "transcript": "trials/T08/attempt-01/transcript.html",
+      "opening_screen": "trials/T08/attempt-01/frames/001.png",
+      "final_screen": "trials/T08/attempt-01/frames/098.png"
+    },
+    "T09": {
+      "chat_id": "01a25d9e-ec5e-7952-b0c7-c6999391d168",
+      "packet": "Water-Sort-B.zip",
+      "stop_reason": "round_goal",
+      "play_seconds": 29.6,
+      "transcript": "trials/T09/attempt-01/transcript.html",
+      "opening_screen": "trials/T09/attempt-01/frames/001.png",
+      "final_screen": "trials/T09/attempt-01/frames/020.png"
+    },
+    "T10": {
+      "chat_id": "01a25d9e-eeee-71e3-b370-f998298fb851",
+      "packet": "Water-Sort-A.zip",
+      "stop_reason": "round_goal",
+      "play_seconds": 19.1,
+      "transcript": "trials/T10/attempt-01/transcript.html",
+      "opening_screen": "trials/T10/attempt-01/frames/001.png",
+      "final_screen": "trials/T10/attempt-01/frames/010.png"
+    },
+    "T11": {
+      "chat_id": "01a25d9f-878b-7ed2-9e2f-7be9b45dc0c9",
+      "packet": "Gem-Match-A.zip",
+      "stop_reason": "round_goal",
+      "play_seconds": 79.1,
+      "transcript": "trials/T11/attempt-01/transcript.html",
+      "opening_screen": "trials/T11/attempt-01/frames/001.png",
+      "final_screen": "trials/T11/attempt-01/frames/023.png"
+    },
+    "T12": {
+      "chat_id": "01a25d9f-afa9-7063-9222-37014046ca66",
+      "packet": "2048-A.zip",
+      "stop_reason": "round_goal",
+      "play_seconds": 77.8,
+      "transcript": "trials/T12/attempt-01/transcript.html",
+      "opening_screen": "trials/T12/attempt-01/frames/001.png",
+      "final_screen": "trials/T12/attempt-01/frames/021.png"
+    },
+    "T13": {
+      "chat_id": "01a25da1-061c-7940-9d56-10d8d8839d38",
+      "packet": "Water-Sort-A.zip",
+      "stop_reason": "round_goal",
+      "play_seconds": 23.5,
+      "transcript": "trials/T13/attempt-01/transcript.html",
+      "opening_screen": "trials/T13/attempt-01/frames/001.png",
+      "final_screen": "trials/T13/attempt-01/frames/020.png"
+    },
+    "T14": {
+      "chat_id": "01a25da1-06d8-7403-aa61-eab5fe85d6fd",
+      "packet": "Retroban-B.zip",
+      "stop_reason": "round_goal",
+      "play_seconds": 150.1,
+      "transcript": "trials/T14/attempt-01/transcript.html",
+      "opening_screen": "trials/T14/attempt-01/frames/001.png",
+      "final_screen": "trials/T14/attempt-01/frames/087.png"
+    },
+    "T15": {
+      "chat_id": "01a25da1-4213-78a3-b7dc-42363903b5dc",
+      "packet": "2048-A.zip",
+      "stop_reason": "round_goal",
+      "play_seconds": 78.4,
+      "transcript": "trials/T15/attempt-01/transcript.html",
+      "opening_screen": "trials/T15/attempt-01/frames/001.png",
+      "final_screen": "trials/T15/attempt-01/frames/022.png"
+    },
+    "T16": {
+      "chat_id": "01a25da1-a340-7792-b4e2-0a19e9d22e6f",
+      "packet": "2048-A.zip",
+      "stop_reason": "round_goal",
+      "play_seconds": 61.1,
+      "transcript": "trials/T16/attempt-01/transcript.html",
+      "opening_screen": "trials/T16/attempt-01/frames/001.png",
+      "final_screen": "trials/T16/attempt-01/frames/021.png"
+    },
+    "T17": {
+      "chat_id": "01a25da2-cffa-70a1-b6e8-10ab7405428c",
+      "packet": "Retroban-B.zip",
+      "stop_reason": "round_goal",
+      "play_seconds": 136.6,
+      "transcript": "trials/T17/attempt-01/transcript.html",
+      "opening_screen": "trials/T17/attempt-01/frames/001.png",
+      "final_screen": "trials/T17/attempt-01/frames/089.png"
+    },
+    "T18": {
+      "chat_id": "01a25da2-dc11-7053-a6fd-2079b786069f",
+      "packet": "Gem-Match-B.zip",
+      "stop_reason": "round_goal",
+      "play_seconds": 99.6,
+      "transcript": "trials/T18/attempt-01/transcript.html",
+      "opening_screen": "trials/T18/attempt-01/frames/001.png",
+      "final_screen": "trials/T18/attempt-01/frames/041.png"
+    },
+    "T19": {
+      "chat_id": "01a25da3-98fe-7233-beb8-031b3f1aefcf",
+      "packet": "Gem-Match-A.zip",
+      "stop_reason": "round_goal",
+      "play_seconds": 74.6,
+      "transcript": "trials/T19/attempt-01/transcript.html",
+      "opening_screen": "trials/T19/attempt-01/frames/001.png",
+      "final_screen": "trials/T19/attempt-01/frames/021.png"
+    },
+    "T20": {
+      "chat_id": "01a25da4-be8e-7683-879e-d053f118dadb",
+      "packet": "Gem-Match-A.zip",
+      "stop_reason": "round_goal",
+      "play_seconds": 106.4,
+      "transcript": "trials/T20/attempt-01/transcript.html",
+      "opening_screen": "trials/T20/attempt-01/frames/001.png",
+      "final_screen": "trials/T20/attempt-01/frames/043.png"
+    },
+    "T21": {
+      "chat_id": "01a25da5-0843-7910-ba2d-6fe506bba721",
+      "packet": "Retroban-A.zip",
+      "stop_reason": "round_goal",
+      "play_seconds": 207.6,
+      "transcript": "trials/T21/attempt-01/transcript.html",
+      "opening_screen": "trials/T21/attempt-01/frames/001.png",
+      "final_screen": "trials/T21/attempt-01/frames/121.png"
+    },
+    "T22": {
+      "chat_id": "01a25da5-3fe0-71b0-8650-3e5ebb725357",
+      "packet": "Retroban-A.zip",
+      "stop_reason": "round_goal",
+      "play_seconds": 175.7,
+      "transcript": "trials/T22/attempt-01/transcript.html",
+      "opening_screen": "trials/T22/attempt-01/frames/001.png",
+      "final_screen": "trials/T22/attempt-01/frames/105.png"
+    },
+    "T23": {
+      "chat_id": "01a25da6-bbaa-7b00-8139-2c201de98f53",
+      "packet": "Water-Sort-A.zip",
+      "stop_reason": "round_goal",
+      "play_seconds": 49.3,
+      "transcript": "trials/T23/attempt-01/transcript.html",
+      "opening_screen": "trials/T23/attempt-01/frames/001.png",
+      "final_screen": "trials/T23/attempt-01/frames/014.png"
+    },
+    "T24": {
+      "chat_id": "01a25da7-ca50-7573-aebf-0335a2e0dcb7",
+      "packet": "2048-B.zip",
+      "stop_reason": "round_goal",
+      "play_seconds": 78.6,
+      "transcript": "trials/T24/attempt-01/transcript.html",
+      "opening_screen": "trials/T24/attempt-01/frames/001.png",
+      "final_screen": "trials/T24/attempt-01/frames/022.png"
+    },
+    "T25": {
+      "chat_id": "01a25da8-4100-7223-8afc-dcd263409b13",
+      "packet": "Retroban-B.zip",
+      "stop_reason": "round_goal",
+      "play_seconds": 221.1,
+      "transcript": "trials/T25/attempt-01/transcript.html",
+      "opening_screen": "trials/T25/attempt-01/frames/001.png",
+      "final_screen": "trials/T25/attempt-01/frames/138.png"
+    },
+    "T26": {
+      "chat_id": "01a25da8-8cae-7c13-90d7-323182488f64",
+      "packet": "2048-B.zip",
+      "stop_reason": "round_goal",
+      "play_seconds": 67.4,
+      "transcript": "trials/T26/attempt-01/transcript.html",
+      "opening_screen": "trials/T26/attempt-01/frames/001.png",
+      "final_screen": "trials/T26/attempt-01/frames/021.png"
+    },
+    "T27": {
+      "chat_id": "01a25da9-5c62-7d62-b586-92e60024eb4a",
+      "packet": "Retroban-B.zip",
+      "stop_reason": "round_goal",
+      "play_seconds": 175.1,
+      "transcript": "trials/T27/attempt-01/transcript.html",
+      "opening_screen": "trials/T27/attempt-01/frames/001.png",
+      "final_screen": "trials/T27/attempt-01/frames/105.png"
+    },
+    "T28": {
+      "chat_id": "01a25da9-e676-7ff3-a9a3-eca2f741368d",
+      "packet": "Water-Sort-A.zip",
+      "stop_reason": "round_goal",
+      "play_seconds": 20.1,
+      "transcript": "trials/T28/attempt-01/transcript.html",
+      "opening_screen": "trials/T28/attempt-01/frames/001.png",
+      "final_screen": "trials/T28/attempt-01/frames/016.png"
+    },
+    "T29": {
+      "chat_id": "01a25daa-9191-7a60-a4de-df8f7c225c82",
+      "packet": "2048-B.zip",
+      "stop_reason": "round_goal",
+      "play_seconds": 86.2,
+      "transcript": "trials/T29/attempt-01/transcript.html",
+      "opening_screen": "trials/T29/attempt-01/frames/001.png",
+      "final_screen": "trials/T29/attempt-01/frames/021.png"
+    },
+    "T30": {
+      "chat_id": "01a25dab-f413-7a00-bf50-1057f1cb6888",
+      "packet": "Retroban-B.zip",
+      "stop_reason": "round_goal",
+      "play_seconds": 118.7,
+      "transcript": "trials/T30/attempt-01/transcript.html",
+      "opening_screen": "trials/T30/attempt-01/frames/001.png",
+      "final_screen": "trials/T30/attempt-01/frames/088.png"
+    },
+    "T31": {
+      "chat_id": "01a25dac-38d6-74d0-9b6d-75009e04fd50",
+      "packet": "Retroban-A.zip",
+      "stop_reason": "round_goal",
+      "play_seconds": 206.0,
+      "transcript": "trials/T31/attempt-01/transcript.html",
+      "opening_screen": "trials/T31/attempt-01/frames/001.png",
+      "final_screen": "trials/T31/attempt-01/frames/101.png"
+    },
+    "T32": {
+      "chat_id": "01a25dac-4bc4-7d40-bf66-c0c3c2ba4c32",
+      "packet": "Water-Sort-A.zip",
+      "stop_reason": "round_goal",
+      "play_seconds": 32.5,
+      "transcript": "trials/T32/attempt-01/transcript.html",
+      "opening_screen": "trials/T32/attempt-01/frames/001.png",
+      "final_screen": "trials/T32/attempt-01/frames/022.png"
+    },
+    "T33": {
+      "chat_id": "01a25dad-2147-7d62-9be3-dc448954352f",
+      "packet": "Water-Sort-B.zip",
+      "stop_reason": "round_goal",
+      "play_seconds": 43.2,
+      "transcript": "trials/T33/attempt-01/transcript.html",
+      "opening_screen": "trials/T33/attempt-01/frames/001.png",
+      "final_screen": "trials/T33/attempt-01/frames/011.png"
+    },
+    "T34": {
+      "chat_id": "01a25dae-1b57-75e3-8b3e-ee7b41bb02a5",
+      "packet": "Water-Sort-B.zip",
+      "stop_reason": "round_goal",
+      "play_seconds": 35.0,
+      "transcript": "trials/T34/attempt-01/transcript.html",
+      "opening_screen": "trials/T34/attempt-01/frames/001.png",
+      "final_screen": "trials/T34/attempt-01/frames/022.png"
+    },
+    "T35": {
+      "chat_id": "01a25dae-2d29-7eb2-b9a2-2138686fe30b",
+      "packet": "Water-Sort-B.zip",
+      "stop_reason": "round_goal",
+      "play_seconds": 28.2,
+      "transcript": "trials/T35/attempt-01/transcript.html",
+      "opening_screen": "trials/T35/attempt-01/frames/001.png",
+      "final_screen": "trials/T35/attempt-01/frames/024.png"
+    },
+    "T36": {
+      "chat_id": "01a25dae-ee5e-7b20-bf82-89487fa5752f",
+      "packet": "Gem-Match-A.zip",
+      "stop_reason": "round_goal",
+      "play_seconds": 119.1,
+      "transcript": "trials/T36/attempt-01/transcript.html",
+      "opening_screen": "trials/T36/attempt-01/frames/001.png",
+      "final_screen": "trials/T36/attempt-01/frames/041.png"
+    },
+    "T37": {
+      "chat_id": "01a25daf-0214-7c40-b7f5-11c1f6c63580",
+      "packet": "2048-B.zip",
+      "stop_reason": "round_goal",
+      "play_seconds": 70.3,
+      "transcript": "trials/T37/attempt-01/transcript.html",
+      "opening_screen": "trials/T37/attempt-01/frames/001.png",
+      "final_screen": "trials/T37/attempt-01/frames/021.png"
+    },
+    "T38": {
+      "chat_id": "01a25daf-b025-79a0-b441-1eee2e806843",
+      "packet": "2048-A.zip",
+      "stop_reason": "round_goal",
+      "play_seconds": 84.2,
+      "transcript": "trials/T38/attempt-01/transcript.html",
+      "opening_screen": "trials/T38/attempt-01/frames/001.png",
+      "final_screen": "trials/T38/attempt-01/frames/021.png"
+    },
+    "T39": {
+      "chat_id": "01a25db0-677d-7ea0-a494-958b897a6b45",
+      "packet": "Retroban-A.zip",
+      "stop_reason": "time_limit",
+      "play_seconds": 240,
+      "transcript": "trials/T39/attempt-01/transcript.html",
+      "opening_screen": "trials/T39/attempt-01/frames/001.png",
+      "final_screen": "trials/T39/attempt-01/frames/104.png"
+    },
+    "T40": {
+      "chat_id": "01a25db6-652b-7412-ad1f-b305e1172f7a",
+      "packet": "Gem-Match-B.zip",
+      "stop_reason": "round_goal",
+      "play_seconds": 99.5,
+      "transcript": "trials/T40/attempt-02/transcript.html",
+      "opening_screen": "trials/T40/attempt-02/frames/001.png",
+      "final_screen": "trials/T40/attempt-02/frames/041.png"
+    }
+  },
+  "other_attempts": [
+    {
+      "trial_id": "T40",
+      "attempt": 1,
+      "raw_status": "played",
+      "raw_stop_reason": "time_limit",
+      "raw_total": 25,
+      "reason": "At 42.5 seconds of play, the model service reported a capacity error and imposed a 336-second retry delay. This prevented further input before the 240-second cap. The attempt was set aside before either Gem Match response for T40 was available.",
+      "transcript": "trials/T40/attempt-01/transcript.html"
+    }
+  ]
+}

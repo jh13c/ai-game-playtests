@@ -1,0 +1,12 @@
+{
+  "game": "2048",
+  "version": "A",
+  "status": "played",
+  "engagement": 9,
+  "functionality": 9,
+  "continue_playing": 9,
+  "total": 27,
+  "stop_reason": "round_goal",
+  "move_and_result": "I pressed Down on move 20. Two 16s merged into a 32 in the bottom-left corner, and two 2s merged into a 4 in the bottom-right corner. The score rose from 96 to 132.",
+  "functionality_notes": "Each arrow press updated the tiles and move counter immediately. The 2 and 4 tiles had similar pale backgrounds, so I relied on their numerals to tell them apart."
+}

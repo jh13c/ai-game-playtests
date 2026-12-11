@@ -1,0 +1,29 @@
+--- a/game.js
++++ b/game.js
+@@ -12,6 +12,7 @@
+   const W = canvas.width, H = canvas.height, N = 8;
+   const TILE = W / N;
+   const COLORS = ['#ff5e7e', '#ffd166', '#80ed99', '#4cc9f0', '#c98bff', '#ff9d5e'];
++  const SYMBOLS = ['●', '▲', '◆', '✚', '★', '■'];
+   const BEST_KEY = 'match3-best';
+ 
+   let grid, score, moves, best, sel, busy;
+@@ -110,6 +111,9 @@
+     const g = ctx.createLinearGradient(0, 0, 0, H);
+     g.addColorStop(0, '#141a3a'); g.addColorStop(1, '#0a0c1d');
+     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
++    ctx.font = 'bold 28px Arial, sans-serif';
++    ctx.textAlign = 'center';
++    ctx.textBaseline = 'middle';
+     for (let r = 0; r < N; r++)
+       for (let c = 0; c < N; c++) {
+         const x = c * TILE, y = r * TILE;
+@@ -125,6 +129,8 @@
+         ctx.restore();
+         ctx.fillStyle = 'rgba(255,255,255,0.35)';
+         roundRect(ctx, x + 11, y + 11, TILE - 22, (TILE - 22) / 2, 6); ctx.fill();
++        ctx.fillStyle = '#18213b';
++        ctx.fillText(SYMBOLS[v], x + TILE / 2, y + TILE / 2 + 1);
+       }
+   }
+ 

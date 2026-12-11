@@ -1,0 +1,12 @@
+{
+  "game": "Gem Match",
+  "version": "B",
+  "status": "played",
+  "engagement": 8,
+  "functionality": 9,
+  "continue_playing": 7,
+  "total": 24,
+  "stop_reason": "round_goal",
+  "move_and_result": "On my last move, I clicked the purple gem in the fifth row and the green gem immediately to its right. The swap lined up three purple gems vertically in the seventh column. They cleared, Score rose from 1210 to 1240, and Moves went from 1 to 0.",
+  "functionality_notes": "The two-click swaps registered reliably, and the counters made each move’s result easy to verify. The same “Nice! Cascades scored points.” message appeared after both simple matches and longer cascades, so it was hard to tell how many matches a cascade contained."
+}

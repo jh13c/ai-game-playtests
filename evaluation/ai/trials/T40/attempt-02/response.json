@@ -1,0 +1,12 @@
+{
+  "game": "Gem Match",
+  "version": "B",
+  "status": "played",
+  "engagement": 8,
+  "functionality": 8,
+  "continue_playing": 7,
+  "total": 23,
+  "stop_reason": "round_goal",
+  "move_and_result": "On my last move, I clicked the green gem in the fifth row, second column, then the orange gem directly below it. Three green gems cleared across the left side of the sixth row. Score went from 1800 to 1830, Moves went from 1 to 0, and the message changed to “Out of moves! Press New Board.”",
+  "functionality_notes": "The white outline made it easy to see which gem I had selected, and clicking an adjacent gem reliably completed the swap. My first drag only selected the gem where I released the mouse, so it took an extra click to discover the control."
+}

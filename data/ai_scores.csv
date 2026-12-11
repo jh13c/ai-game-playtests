@@ -1,0 +1,41 @@
+game,version,condition,trial,trial_id,attempt,engagement,functionality,continue_playing,total,stop_reason,play_seconds,transcript
+2048,A,Original,Trial 1,T07,1,8,10,9,27,round_goal,63.4,evaluation/ai/trials/T07/attempt-01/transcript.html
+2048,A,Original,Trial 2,T12,1,9,9,9,27,round_goal,77.8,evaluation/ai/trials/T12/attempt-01/transcript.html
+2048,A,Original,Trial 3,T15,1,9,9,9,27,round_goal,78.4,evaluation/ai/trials/T15/attempt-01/transcript.html
+2048,A,Original,Trial 4,T16,1,8,9,9,26,round_goal,61.1,evaluation/ai/trials/T16/attempt-01/transcript.html
+2048,A,Original,Trial 5,T38,1,8,9,9,26,round_goal,84.2,evaluation/ai/trials/T38/attempt-01/transcript.html
+2048,B,Modified,Trial 1,T04,1,8,9,9,26,round_goal,89.1,evaluation/ai/trials/T04/attempt-01/transcript.html
+2048,B,Modified,Trial 2,T24,1,9,9,9,27,round_goal,78.6,evaluation/ai/trials/T24/attempt-01/transcript.html
+2048,B,Modified,Trial 3,T26,1,9,9,9,27,round_goal,67.4,evaluation/ai/trials/T26/attempt-01/transcript.html
+2048,B,Modified,Trial 4,T29,1,9,10,9,28,round_goal,86.2,evaluation/ai/trials/T29/attempt-01/transcript.html
+2048,B,Modified,Trial 5,T37,1,9,9,9,27,round_goal,70.3,evaluation/ai/trials/T37/attempt-01/transcript.html
+Gem Match,B,Original,Trial 1,T01,1,8,9,7,24,round_goal,81.7,evaluation/ai/trials/T01/attempt-01/transcript.html
+Gem Match,B,Original,Trial 2,T03,1,8,9,7,24,round_goal,78.0,evaluation/ai/trials/T03/attempt-01/transcript.html
+Gem Match,B,Original,Trial 3,T06,1,8,8,7,23,round_goal,102.5,evaluation/ai/trials/T06/attempt-01/transcript.html
+Gem Match,B,Original,Trial 4,T18,1,8,8,7,23,round_goal,99.6,evaluation/ai/trials/T18/attempt-01/transcript.html
+Gem Match,B,Original,Trial 5,T40,2,8,8,7,23,round_goal,99.5,evaluation/ai/trials/T40/attempt-02/transcript.html
+Gem Match,A,Modified,Trial 1,T02,1,8,9,7,24,round_goal,100.3,evaluation/ai/trials/T02/attempt-01/transcript.html
+Gem Match,A,Modified,Trial 2,T11,1,8,9,7,24,round_goal,79.1,evaluation/ai/trials/T11/attempt-01/transcript.html
+Gem Match,A,Modified,Trial 3,T19,1,8,9,7,24,round_goal,74.6,evaluation/ai/trials/T19/attempt-01/transcript.html
+Gem Match,A,Modified,Trial 4,T20,1,8,8,7,23,round_goal,106.4,evaluation/ai/trials/T20/attempt-01/transcript.html
+Gem Match,A,Modified,Trial 5,T36,1,8,9,8,25,round_goal,119.1,evaluation/ai/trials/T36/attempt-01/transcript.html
+Retroban,B,Original,Trial 1,T14,1,9,9,9,27,round_goal,150.1,evaluation/ai/trials/T14/attempt-01/transcript.html
+Retroban,B,Original,Trial 2,T17,1,8,9,8,25,round_goal,136.6,evaluation/ai/trials/T17/attempt-01/transcript.html
+Retroban,B,Original,Trial 3,T25,1,9,9,9,27,round_goal,221.1,evaluation/ai/trials/T25/attempt-01/transcript.html
+Retroban,B,Original,Trial 4,T27,1,9,9,9,27,round_goal,175.1,evaluation/ai/trials/T27/attempt-01/transcript.html
+Retroban,B,Original,Trial 5,T30,1,9,9,9,27,round_goal,118.7,evaluation/ai/trials/T30/attempt-01/transcript.html
+Retroban,A,Modified,Trial 1,T08,1,9,9,8,26,round_goal,154.5,evaluation/ai/trials/T08/attempt-01/transcript.html
+Retroban,A,Modified,Trial 2,T21,1,9,9,9,27,round_goal,207.6,evaluation/ai/trials/T21/attempt-01/transcript.html
+Retroban,A,Modified,Trial 3,T22,1,9,9,9,27,round_goal,175.7,evaluation/ai/trials/T22/attempt-01/transcript.html
+Retroban,A,Modified,Trial 4,T31,1,9,9,8,26,round_goal,206.0,evaluation/ai/trials/T31/attempt-01/transcript.html
+Retroban,A,Modified,Trial 5,T39,1,9,9,9,27,time_limit,240,evaluation/ai/trials/T39/attempt-01/transcript.html
+Water Sort,A,Original,Trial 1,T10,1,8,9,8,25,round_goal,19.1,evaluation/ai/trials/T10/attempt-01/transcript.html
+Water Sort,A,Original,Trial 2,T13,1,8,9,8,25,round_goal,23.5,evaluation/ai/trials/T13/attempt-01/transcript.html
+Water Sort,A,Original,Trial 3,T23,1,8,9,8,25,round_goal,49.3,evaluation/ai/trials/T23/attempt-01/transcript.html
+Water Sort,A,Original,Trial 4,T28,1,8,9,8,25,round_goal,20.1,evaluation/ai/trials/T28/attempt-01/transcript.html
+Water Sort,A,Original,Trial 5,T32,1,7,9,8,24,round_goal,32.5,evaluation/ai/trials/T32/attempt-01/transcript.html
+Water Sort,B,Modified,Trial 1,T05,1,8,9,8,25,round_goal,38.7,evaluation/ai/trials/T05/attempt-01/transcript.html
+Water Sort,B,Modified,Trial 2,T09,1,8,9,8,25,round_goal,29.6,evaluation/ai/trials/T09/attempt-01/transcript.html
+Water Sort,B,Modified,Trial 3,T33,1,8,9,8,25,round_goal,43.2,evaluation/ai/trials/T33/attempt-01/transcript.html
+Water Sort,B,Modified,Trial 4,T34,1,8,9,8,25,round_goal,35.0,evaluation/ai/trials/T34/attempt-01/transcript.html
+Water Sort,B,Modified,Trial 5,T35,1,8,9,8,25,round_goal,28.2,evaluation/ai/trials/T35/attempt-01/transcript.html

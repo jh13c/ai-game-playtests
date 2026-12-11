@@ -1,0 +1,12 @@
+{
+  "game": "Water Sort",
+  "version": "B",
+  "status": "played",
+  "engagement": 8,
+  "functionality": 9,
+  "continue_playing": 8,
+  "total": 25,
+  "stop_reason": "round_goal",
+  "move_and_result": "I clicked the second tube and then the first. The last blue layer left the second tube and filled the first. The screen showed “Level 1 cleared in 10 moves”.",
+  "functionality_notes": "The two-click pours responded immediately, and a green outline marked each completed tube. Adjacent layers of the same color formed a solid block, so I had to judge how many layers it held by its height."
+}

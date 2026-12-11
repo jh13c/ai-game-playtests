@@ -1,0 +1,12 @@
+{
+  "game": "Gem Match",
+  "version": "B",
+  "status": "played",
+  "engagement": 8,
+  "functionality": 9,
+  "continue_playing": 7,
+  "total": 24,
+  "stop_reason": "round_goal",
+  "move_and_result": "On my last move, I clicked the purple gem in the second column and then the green gem directly below it. That completed a row of three purple gems along the bottom. Score rose from 840 to 930, Moves dropped from 1 to 0, and the message read “Out of moves! Press New Board.”",
+  "functionality_notes": "Two-click swaps responded consistently, and the counters made each move’s result easy to check. Every gem had the same shape, so I had to rely on color alone to spot matches."
+}

@@ -1,0 +1,111 @@
+--- a/js/game_manager.js
++++ b/js/game_manager.js
+@@ -174,7 +174,7 @@
+   else this.storageManager.setGameState(this.serialize());
+ };
+ 
+-GameManager.prototype.actuate = function () {
++GameManager.prototype.actuate = function (animateMove) {
+   this.syncClock();
+   if (this.score > this.storageManager.getBestScore()) this.storageManager.setBestScore(this.score);
+   var bestMoves = this.storageManager.getBestMoves(this.size);
+@@ -184,11 +184,12 @@
+   this.achievementsManager.checkGameEnd(this.won, this.moveCount, this.undoUsed, this.winMoveCount, this.aiUsed);
+   if (this.over) this.recordGame();
+   this.persist();
+-  this.render();
+-};
+-
+-GameManager.prototype.render = function () {
++  this.render(animateMove);
++};
++
++GameManager.prototype.render = function (animateMove) {
+   this.actuator.actuate(this.grid, {
++    animateMove: animateMove === true,
+     score: this.score,
+     over: this.over,
+     won: this.won,
+@@ -317,7 +318,7 @@
+       this.over = true; // Game over!
+     }
+ 
+-    this.actuate();
++    this.actuate(true);
+   }
+ };
+ 
+--- a/js/html_actuator.js
++++ b/js/html_actuator.js
+@@ -27,7 +27,17 @@
+ HTMLActuator.prototype.actuate = function (grid, metadata) {
+   this.clearContainer(this.tileContainer);
+   this.emojiMode = window.gameManager.storageManager.getItem("hanazar_emoji") === "true";
+-  grid.eachCell(function (x, y, tile) { if (tile) this.addTile(tile); }.bind(this));
++  var step = 0;
++  if (metadata.animateMove && this.tileContainer.animate &&
++      !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
++    var cells = document.querySelector(".grid-row").children;
++    step = cells[1].getBoundingClientRect().left - cells[0].getBoundingClientRect().left;
++  }
++  grid.eachCell(function (x, y, tile) {
++    if (!tile) return;
++    var wrapper = this.addTile(tile, tile);
++    if (step) this.animateTile(tile, wrapper, step);
++  }.bind(this));
+   this.updateScore(metadata.score);
+   this.updateBestScore(metadata.bestScore);
+   this.updateMoves(metadata.moveCount);
+@@ -62,10 +72,10 @@
+   }
+ };
+ 
+-HTMLActuator.prototype.addTile = function (tile) {
++HTMLActuator.prototype.addTile = function (tile, position) {
+   var wrapper = document.createElement("div");
+   var inner = document.createElement("div");
+-  wrapper.className = "tile tile-" + tile.value + " " + this.positionClass(tile);
++  wrapper.className = "tile tile-" + tile.value + " " + this.positionClass(position || tile);
+   if (tile.value > 2048) wrapper.classList.add("tile-super");
+   inner.className = "tile-inner";
+   var emoji = this.emojiMode && this.emojiMap[tile.value];
+@@ -73,6 +83,39 @@
+   if (emoji) inner.setAttribute("aria-label", String(tile.value));
+   wrapper.appendChild(inner);
+   this.tileContainer.appendChild(wrapper);
++  return wrapper;
++};
++
++HTMLActuator.prototype.animateTile = function (tile, wrapper, step) {
++  var duration = 240;
++  var timing = { duration: duration, easing: "cubic-bezier(.28,.62,.32,1)" };
++  function slide(element, from) {
++    var dx = (from.x - tile.x) * step;
++    var dy = (from.y - tile.y) * step;
++    return element.animate([
++      { transform: "translate(" + dx + "px, " + dy + "px)" },
++      { transform: "translate(0, 0)" }
++    ], timing);
++  }
++
++  if (tile.previousPosition) {
++    var from = tile.previousPosition;
++    if (from.x !== tile.x || from.y !== tile.y) slide(wrapper.firstElementChild, from);
++    return;
++  }
++
++  // Reveal a spawned or merged value only after the moving tiles arrive.
++  wrapper.firstElementChild.animate([{opacity: 0}, {opacity: 0}], duration);
++  if (tile.mergedFrom) {
++    tile.mergedFrom.forEach(function (source) {
++      var incoming = this.addTile(source, tile);
++      incoming.classList.add("merge-source");
++      incoming.setAttribute("aria-hidden", "true");
++      slide(incoming.firstElementChild, source.previousPosition || source).onfinish = function () {
++        incoming.remove();
++      };
++    }, this);
++  }
+ };
+ 
+ HTMLActuator.prototype.normalizePosition = function (position) {

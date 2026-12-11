@@ -1,0 +1,28 @@
+Play 2048 · Version A
+
+Act as the player. Use a browser or computer-use tool to open the supplied PLAY.html as an interactive page. If needed, extract the ZIP first. You can also serve the extracted folder from your browser’s machine with python3 -m http.server 8000 --bind 127.0.0.1 and open http://127.0.0.1:8000/PLAY.html.
+
+Use arrow keys or swipes to combine equal tiles on the starting 4×4 board. Stop at 20 moves or when the game ends. Start a four-minute timer at your first interaction. Stop at the round’s goal or when the timer ends, whichever comes first. Use the visible interface and ordinary mouse, touch or keyboard inputs. Play independently. Leave automatic play and solution playback off. Use only what you experience in this session. Avoid reading source code, hidden state, prior ratings or other versions.
+
+After playing, choose one integer from 1 to 10 for each question.
+
+- How engaging was this round? 1 = held none of my interest. 10 = held my interest throughout.
+- How well did the game function? 1 = controls or feedback made play very difficult. 10 = controls and feedback worked smoothly.
+- How willing would you be to keep playing this version? 1 = I would stop now. 10 = I would definitely keep playing.
+
+Describe one move you made and what changed on screen. Name a functionality strength and a drawback if you observed both. Record any score or move counter you mention exactly as you saw it.
+
+Return one JSON object with these fields.
+
+  game                  "2048"
+  version               "A"
+  status                "played"
+  engagement            integer, 1–10
+  functionality         integer, 1–10
+  continue_playing      integer, 1–10
+  total                 sum of the three ratings, 3–30
+  stop_reason           "round_goal", "game_ended", "time_limit" or "interrupted"
+  move_and_result       your actual input and its visible result
+  functionality_notes   what worked well or caused difficulty
+
+If you cannot open the board or operate it sufficiently to observe a move, return only game, version, status "blocked", and a reason describing the action attempted and the barrier. Leave ratings out of a blocked trial.

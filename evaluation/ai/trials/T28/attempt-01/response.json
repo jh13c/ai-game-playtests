@@ -1,0 +1,12 @@
+{
+  "game": "Water Sort",
+  "version": "A",
+  "status": "played",
+  "engagement": 8,
+  "functionality": 9,
+  "continue_playing": 8,
+  "total": 25,
+  "stop_reason": "round_goal",
+  "move_and_result": "I clicked the leftmost tube and then the empty fourth tube. Blue filled the bottom half of the fourth tube, exposing yellow in the first. The round ended with “Level 1 cleared in 7 moves”.",
+  "functionality_notes": "The selected tube lifted, and a green outline marked each completed tube. Adjacent layers of the same color blended into one solid block, so I had to judge their quantity by height."
+}

@@ -1,0 +1,12 @@
+# Preserve the exact bytes fingerprinted in the formal study on every platform.
+*.html -text
+*.txt -text
+*.csv -text
+*.json -text
+*.jsonl -text
+*.patch -text
+*.png binary
+*.jpg binary
+*.zip binary
+*.xlsx binary
+*.pdf binary

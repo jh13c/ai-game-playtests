@@ -1,0 +1,206 @@
+{
+  "H01": [
+    {
+      "game": "gem",
+      "version": "B"
+    },
+    {
+      "game": "gem",
+      "version": "A"
+    },
+    {
+      "game": "tiles",
+      "version": "B"
+    },
+    {
+      "game": "tiles",
+      "version": "A"
+    },
+    {
+      "game": "retro",
+      "version": "B"
+    },
+    {
+      "game": "retro",
+      "version": "A"
+    },
+    {
+      "game": "water",
+      "version": "A"
+    },
+    {
+      "game": "water",
+      "version": "B"
+    }
+  ],
+  "H02": [
+    {
+      "game": "water",
+      "version": "A"
+    },
+    {
+      "game": "water",
+      "version": "B"
+    },
+    {
+      "game": "retro",
+      "version": "A"
+    },
+    {
+      "game": "retro",
+      "version": "B"
+    },
+    {
+      "game": "tiles",
+      "version": "B"
+    },
+    {
+      "game": "tiles",
+      "version": "A"
+    },
+    {
+      "game": "gem",
+      "version": "A"
+    },
+    {
+      "game": "gem",
+      "version": "B"
+    }
+  ],
+  "H03": [
+    {
+      "game": "water",
+      "version": "A"
+    },
+    {
+      "game": "water",
+      "version": "B"
+    },
+    {
+      "game": "retro",
+      "version": "A"
+    },
+    {
+      "game": "retro",
+      "version": "B"
+    },
+    {
+      "game": "tiles",
+      "version": "A"
+    },
+    {
+      "game": "tiles",
+      "version": "B"
+    },
+    {
+      "game": "gem",
+      "version": "B"
+    },
+    {
+      "game": "gem",
+      "version": "A"
+    }
+  ],
+  "H04": [
+    {
+      "game": "gem",
+      "version": "A"
+    },
+    {
+      "game": "gem",
+      "version": "B"
+    },
+    {
+      "game": "water",
+      "version": "B"
+    },
+    {
+      "game": "water",
+      "version": "A"
+    },
+    {
+      "game": "retro",
+      "version": "B"
+    },
+    {
+      "game": "retro",
+      "version": "A"
+    },
+    {
+      "game": "tiles",
+      "version": "A"
+    },
+    {
+      "game": "tiles",
+      "version": "B"
+    }
+  ],
+  "H05": [
+    {
+      "game": "retro",
+      "version": "A"
+    },
+    {
+      "game": "retro",
+      "version": "B"
+    },
+    {
+      "game": "water",
+      "version": "B"
+    },
+    {
+      "game": "water",
+      "version": "A"
+    },
+    {
+      "game": "tiles",
+      "version": "B"
+    },
+    {
+      "game": "tiles",
+      "version": "A"
+    },
+    {
+      "game": "gem",
+      "version": "A"
+    },
+    {
+      "game": "gem",
+      "version": "B"
+    }
+  ],
+  "H06": [
+    {
+      "game": "tiles",
+      "version": "A"
+    },
+    {
+      "game": "tiles",
+      "version": "B"
+    },
+    {
+      "game": "retro",
+      "version": "B"
+    },
+    {
+      "game": "retro",
+      "version": "A"
+    },
+    {
+      "game": "water",
+      "version": "B"
+    },
+    {
+      "game": "water",
+      "version": "A"
+    },
+    {
+      "game": "gem",
+      "version": "B"
+    },
+    {
+      "game": "gem",
+      "version": "A"
+    }
+  ]
+}

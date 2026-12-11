@@ -1,0 +1,12 @@
+{
+  "game": "2048",
+  "version": "B",
+  "status": "played",
+  "engagement": 9,
+  "functionality": 10,
+  "continue_playing": 9,
+  "total": 28,
+  "stop_reason": "round_goal",
+  "move_and_result": "I pressed Down to merge the two 8 tiles in the left column. The new 16 landed in the bottom-left corner beside another 16. The score rose from 88 to 104, and the move counter reached 20.",
+  "functionality_notes": "The arrow keys responded consistently, and the tile colors made merges easy to follow. The 2 and 4 tiles had similar pale backgrounds, so I relied on their numerals to tell them apart."
+}

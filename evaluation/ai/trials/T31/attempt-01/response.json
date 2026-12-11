@@ -1,0 +1,12 @@
+{
+  "game": "Retroban",
+  "version": "A",
+  "status": "played",
+  "engagement": 9,
+  "functionality": 9,
+  "continue_playing": 8,
+  "total": 26,
+  "stop_reason": "round_goal",
+  "move_and_result": "I pressed Arrow Up from beneath the last crate. It slid onto the lower green goal, and the “Level complete” dialog showed 94 moves.",
+  "functionality_notes": "The arrow keys gave precise one-square control. Undo let me reverse an accidental push, though its unlabeled icon took a moment to recognize."
+}

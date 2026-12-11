@@ -1,0 +1,12 @@
+{
+  "game": "2048",
+  "version": "B",
+  "status": "played",
+  "engagement": 8,
+  "functionality": 9,
+  "continue_playing": 9,
+  "total": 26,
+  "stop_reason": "round_goal",
+  "move_and_result": "I pressed Left on move 10. Two adjacent 8 tiles in the bottom row merged into a 16 in the bottom-left corner, and the score rose from 32 to 48.",
+  "functionality_notes": "Each arrow press moved the tiles as expected, and the move counter made it easy to stop at 20. The 2 and 4 tiles had similar pale colors, so I relied on their numerals to distinguish them."
+}

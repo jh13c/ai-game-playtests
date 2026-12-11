@@ -1,0 +1,12 @@
+{
+  "game": "2048",
+  "version": "B",
+  "status": "played",
+  "engagement": 9,
+  "functionality": 9,
+  "continue_playing": 9,
+  "total": 27,
+  "stop_reason": "round_goal",
+  "move_and_result": "I pressed Left to merge the two 2s in the second row. A 4 appeared at the left edge and a new 2 appeared at the right edge. The score rose from 132 to 136, and the move counter reached 20.",
+  "functionality_notes": "The arrow keys responded promptly, and tile colors made merges easy to spot. When I pressed Up with the tiles already packed against the top, there was no visible cue explaining why the move counter stayed at 11."
+}

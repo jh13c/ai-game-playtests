@@ -1,0 +1,13 @@
+.DS_Store
+__MACOSX/
+__pycache__/
+*.py[cod]
+node_modules/
+.env
+.env.*
+/rebuilt/
+/replay/
+.Rhistory
+.Rproj.user/
+.quarto/
+*_files/

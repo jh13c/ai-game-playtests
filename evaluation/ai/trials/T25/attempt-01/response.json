@@ -1,0 +1,12 @@
+{
+  "game": "Retroban",
+  "version": "B",
+  "status": "played",
+  "engagement": 9,
+  "functionality": 9,
+  "continue_playing": 9,
+  "total": 27,
+  "stop_reason": "round_goal",
+  "move_and_result": "I pressed ArrowUp to push the second crate onto the green goal directly below the first crate. The “Level complete” panel appeared and reported 90 moves.",
+  "functionality_notes": "Undo let me take back a misplaced push one move at a time. The move counter was dark gray against a dark background, which made it hard to read."
+}

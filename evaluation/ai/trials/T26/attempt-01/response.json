@@ -1,0 +1,12 @@
+{
+  "game": "2048",
+  "version": "B",
+  "status": "played",
+  "engagement": 9,
+  "functionality": 9,
+  "continue_playing": 9,
+  "total": 27,
+  "stop_reason": "round_goal",
+  "move_and_result": "I pressed Down to combine two stacked 16 tiles into a 32 in the bottom-left corner. The score rose from 104 to 136, and the move counter advanced from 18 to 19.",
+  "functionality_notes": "The arrow keys responded promptly, and the large tile numbers made merges easy to follow. The 2 and 4 tiles had similar pale backgrounds, so I had to read their numbers to distinguish them. I stopped when the move counter reached 20 and the score showed 140."
+}

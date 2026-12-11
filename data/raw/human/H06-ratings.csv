@@ -1,0 +1,9 @@
+﻿participant_id,round,game,order_in_game,version_order,version,status,engagement,functionality,continue_playing,total
+"H06","1","2048","1","AB","A","played","8","8","8","24"
+"H06","2","2048","2","AB","B","played","8","9","7","24"
+"H06","3","Retroban","1","BA","B","played","6","7","6","19"
+"H06","4","Retroban","2","BA","A","played","6","7","6","19"
+"H06","5","Water Sort","1","BA","B","played","7","8","7","22"
+"H06","6","Water Sort","2","BA","A","played","8","7","7","22"
+"H06","7","Gem Match","1","BA","B","played","7","6","6","19"
+"H06","8","Gem Match","2","BA","A","played","7","6","5","18"

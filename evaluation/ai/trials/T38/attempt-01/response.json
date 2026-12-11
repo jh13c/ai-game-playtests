@@ -1,0 +1,12 @@
+{
+  "game": "2048",
+  "version": "A",
+  "status": "played",
+  "engagement": 8,
+  "functionality": 9,
+  "continue_playing": 9,
+  "total": 26,
+  "stop_reason": "round_goal",
+  "move_and_result": "I pressed Right Arrow on move 20. The two 2s in the third row merged into a 4 beside the existing 4, and the score rose from 80 to 84.",
+  "functionality_notes": "The arrow keys responded consistently, and the move counter made it easy to stop at 20. The pale tile colors for 2 and 4 were hard to distinguish at a glance, though the large numerals were clear."
+}

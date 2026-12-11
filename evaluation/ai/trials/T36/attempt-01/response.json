@@ -1,0 +1,12 @@
+{
+  "game": "Gem Match",
+  "version": "A",
+  "status": "played",
+  "engagement": 8,
+  "functionality": 9,
+  "continue_playing": 8,
+  "total": 25,
+  "stop_reason": "round_goal",
+  "move_and_result": "On my last move, I clicked the pink circle in the third row, sixth column, then the purple star directly below it. That completed a horizontal line of four pink circles. The gems above dropped into place, Score went from 1580 to 1620, Moves went from 1 to 0, and the game displayed “Out of moves! Press New Board.”",
+  "functionality_notes": "The distinct symbols made matches easy to spot, and a white outline showed which gem I had selected. My first drag only highlighted the destination gem. Clicking the two gems in sequence worked reliably."
+}

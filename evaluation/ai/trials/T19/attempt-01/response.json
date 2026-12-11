@@ -1,0 +1,12 @@
+{
+  "game": "Gem Match",
+  "version": "A",
+  "status": "played",
+  "engagement": 8,
+  "functionality": 9,
+  "continue_playing": 7,
+  "total": 24,
+  "stop_reason": "round_goal",
+  "move_and_result": "On my last move, I clicked the green diamond in the second row and the orange square directly below it. The diamond completed both a horizontal and a vertical match. The board refilled, Score rose from 1930 to 1980, Moves fell from 1 to 0, and the message read “Out of moves! Press New Board.”",
+  "functionality_notes": "Distinct colors and symbols made matches easy to spot, and two-click swaps registered reliably. The same “Nice! Cascades scored points.” message appeared after both small clears and large cascades, so it was hard to tell how many matches contributed to a big score increase."
+}

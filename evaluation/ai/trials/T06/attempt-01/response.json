@@ -1,0 +1,12 @@
+{
+  "game": "Gem Match",
+  "version": "B",
+  "status": "played",
+  "engagement": 8,
+  "functionality": 8,
+  "continue_playing": 7,
+  "total": 23,
+  "stop_reason": "round_goal",
+  "move_and_result": "On my last move, I clicked the purple gem in the fourth row, second column, then the green gem to its right. Three purple gems lined up and cleared. Score rose from 890 to 920, Moves dropped from 1 to 0, and the board displayed “Out of moves! Press New Board.”",
+  "functionality_notes": "A white outline showed which gem I had selected, and clicking an adjacent gem reliably completed the swap. My first drag only selected the gem where I released it, so the two-click control took a moment to discover."
+}

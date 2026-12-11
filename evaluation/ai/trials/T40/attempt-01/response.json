@@ -1,0 +1,12 @@
+{
+  "game": "Gem Match",
+  "version": "B",
+  "status": "played",
+  "engagement": 8,
+  "functionality": 9,
+  "continue_playing": 8,
+  "total": 25,
+  "stop_reason": "time_limit",
+  "move_and_result": "I clicked the yellow gem in the fifth row, fourth column, then the blue gem directly below it. The yellow gem completed a horizontal line of three in the sixth row. The line cleared, Score rose from 0 to 30, and Moves fell from 20 to 19.",
+  "functionality_notes": "Two clicks reliably swapped adjacent gems, and the counters made each move easy to verify. The same cascade message appeared after clears of different sizes, so it was hard to tell how many matches a cascade contained. When time expired, Score was 550 and Moves was 11."
+}

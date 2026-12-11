@@ -1,0 +1,76 @@
+--- a/js/game.js
++++ b/js/game.js
+@@ -708,6 +708,32 @@
+ }
+ .move-count {
+     opacity: 0.3;
++}
++.move-pad {
++    display: grid;
++    grid-template-areas: ". up ." "left down right";
++    grid-auto-columns: 44px;
++    justify-content: center;
++    gap: 4px;
++    padding-top: 8px;
++}
++.move-pad button {
++    height: 44px;
++    border: 2px solid var(--light-color);
++    border-bottom-width: 4px;
++    border-radius: 4px;
++    background: var(--dark-color);
++    color: var(--fg-color);
++    font: bold 24px/1 monospace;
++    cursor: pointer;
++}
++.move-pad button:active, .move-pad button:hover {
++    background: var(--fg-color);
++    color: var(--bg-color);
++}
++.move-pad button:focus-visible { outline: 2px solid var(--fg-color); outline-offset: 1px; }
++@media (max-height: 620px) {
++    .move-pad { grid-template-areas: "left up down right"; }
+ }
+ `;
+             // Build level's style, will be updated later in _setLevelStyles()
+@@ -844,6 +870,31 @@
+             this._shadow.appendChild(titlebar);
+             this._shadow.appendChild(this._board);
+             this._shadow.appendChild(toolbar);
++            this._movePad = document.createElement("div");
++            this._movePad.className = "move-pad";
++            this._movePad.setAttribute("role", "group");
++            this._movePad.setAttribute("aria-label", "Movement controls");
++            // Let the buttons generate native clicks without the board's double-tap handler.
++            this._movePad.addEventListener("touchend", event => event.stopPropagation());
++            const arrows = [
++                ["up", "↑", Direction.Up], ["left", "←", Direction.Left],
++                ["down", "↓", Direction.Down], ["right", "→", Direction.Right]
++            ];
++            for (const [name, symbol, direction] of arrows) {
++                const button = document.createElement("button");
++                button.type = "button";
++                button.style.gridArea = name;
++                button.textContent = symbol;
++                button.setAttribute("aria-label", "Move " + name);
++                button.addEventListener("click", event => {
++                    event.stopPropagation();
++                    if (!this._level || this.paused) return;
++                    this._move(direction);
++                    this._stimulatePlayer();
++                });
++                this._movePad.appendChild(button);
++            }
++            this._shadow.appendChild(this._movePad);
+             this._activateEventListeners();
+             this._updateDisplay();
+             dispatchEvent(new HashChangeEvent("hashchange"));
+@@ -946,7 +997,7 @@
+             const MARGIN_FOR_TITLE_AND_TOOLBAR = 4;
+             const HORIZONTAL_MARGIN = 1;
+             const viewportWidth = window.innerWidth;
+-            const viewportHeight = window.innerHeight;
++            const viewportHeight = window.innerHeight - this._movePad.offsetHeight;
+             const maxWidth = Math.floor(viewportWidth / (this._level.width + HORIZONTAL_MARGIN));
+             const maxHeight = Math.floor(viewportHeight / (this._level.height + MARGIN_FOR_TITLE_AND_TOOLBAR));
+             let newSize = Math.min(maxWidth, maxHeight);

@@ -1,0 +1,12 @@
+{
+  "game": "Retroban",
+  "version": "B",
+  "status": "played",
+  "engagement": 8,
+  "functionality": 9,
+  "continue_playing": 8,
+  "total": 25,
+  "stop_reason": "round_goal",
+  "move_and_result": "I pressed Up to push the second crate onto the lower green goal. Both goals held crates, and the “Level complete” dialog reported 68 moves.",
+  "functionality_notes": "The arrow keys moved one square per press, and Undo let me backtrack one move at a time. The toolbar icons had no visible text labels, so I had to infer which curved arrow meant Undo."
+}

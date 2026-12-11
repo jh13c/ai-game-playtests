@@ -1,0 +1,48 @@
+LLM SESSION SCHEDULE
+
+Use one fresh evaluator chat and browser context per line. Each packet appears five times.
+For each trial, save its complete transcript and record the model, tool, date, and log location
+alongside the session ID. The prompt inside the packet already names the assigned game and version.
+If an attempt is blocked, keep its log, resolve access and repeat that slot with a fresh session.
+
+Session   Packet
+T01       Gem-Match-B.zip
+T02       Gem-Match-A.zip
+T03       Gem-Match-B.zip
+T04       2048-B.zip
+T05       Water-Sort-B.zip
+T06       Gem-Match-B.zip
+T07       2048-A.zip
+T08       Retroban-A.zip
+T09       Water-Sort-B.zip
+T10       Water-Sort-A.zip
+T11       Gem-Match-A.zip
+T12       2048-A.zip
+T13       Water-Sort-A.zip
+T14       Retroban-B.zip
+T15       2048-A.zip
+T16       2048-A.zip
+T17       Retroban-B.zip
+T18       Gem-Match-B.zip
+T19       Gem-Match-A.zip
+T20       Gem-Match-A.zip
+T21       Retroban-A.zip
+T22       Retroban-A.zip
+T23       Water-Sort-A.zip
+T24       2048-B.zip
+T25       Retroban-B.zip
+T26       2048-B.zip
+T27       Retroban-B.zip
+T28       Water-Sort-A.zip
+T29       2048-B.zip
+T30       Retroban-B.zip
+T31       Retroban-A.zip
+T32       Water-Sort-A.zip
+T33       Water-Sort-B.zip
+T34       Water-Sort-B.zip
+T35       Water-Sort-B.zip
+T36       Gem-Match-A.zip
+T37       2048-B.zip
+T38       2048-A.zip
+T39       Retroban-A.zip
+T40       Gem-Match-B.zip
