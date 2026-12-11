@@ -8,7 +8,7 @@ format:
     mainfont: New Computer Modern
     fontsize: 11pt
     number-sections: true
-    section-numbering: "1"
+    section-numbering: "1.1"
     page-numbering: "1"
 execute:
   echo: false
@@ -167,6 +167,7 @@ fmt <- function(x) sprintf("%.2f", x)
 ```{=typst}
 #set par(leading: 0.60em, spacing: 0.95em, justify: true)
 #show heading.where(level: 1): set text(size: 14pt)
+#show heading.where(level: 2): set text(size: 12pt)
 ```
 
 # Abstract {.unnumbered}
@@ -185,25 +186,29 @@ In 2048, players move numbered tiles across a grid to combine tiles of equal val
 
 Players steer a character through a maze in Retroban, pushing crates onto goals. The modified board adds four clickable or tappable arrows below the puzzle. Each press attempts one ordinary step or push. The existing keyboard controls are available in both versions. The benefit of the new pad could therefore depend on how a player chooses to move.
 
-{{< pagebreak >}}
-
 # Experimental procedure
 
+## Human participants and play order
+
 For the human A/B test, I sought six other players who had never played either version of any of the four games. Participants H01 through H06 each played all eight builds. For each game, a seeded random draw assigned three participants to the original first and three to the modified version first. Each person played the two versions of a game consecutively, and the order of the four games was shuffled for that person. The survey identified the builds by A/B letters. After each round, players selected three ratings before proceeding to the next game file.
+
+## AI evaluator and prompt
 
 I used OpenAI Codex to implement the modifications. For evaluation, *gpt-6.2-astra* played one assigned build per fresh Codex session, with default reasoning and a clean Chrome browser context. Playwright sent mouse and keyboard inputs and returned screenshots. After a successful input the model saw two intermediate frames and the current screen, giving it a chance to observe brief animations. Five sessions played each of the eight builds. Earlier responses and gameplay history were excluded from each new session.
 
 The prompt instructed the agent to play manually from the visible interface, leave autoplay off, and avoid inspecting source code. Its response had to give three scores, describe an actual move and the visible result, and identify a functionality strength and drawback if it observed both.
 
+## Stopping rules and trial inclusion
+
 Both groups were asked to stop at the game-specific goal or four minutes after the first interaction, whichever came first. The goal in Water Sort and Retroban was to clear the opening level. In Gem Match, the round ended when the opening board ran out of moves. In 2048, players stopped after 20 moves on the opening 4 × 4 board or when the game ended.
+
+Of the 40 scored AI trials, 39 reached the round goal. Modified Retroban trial T39 reached the time limit and counted because the agent had played the assigned game. The first attempt at Gem Match trial T40 experienced a model-service delay longer than the remaining play window. The decision to repeat the slot was recorded before either response was available. Only the fresh session's score entered the formal results.
+
+## Ratings and analysis
 
 After each round, raters scored engagement, functionality, and willingness to continue playing on integer scales from 1 to 10. Engagement measured how well the round held interest. Functionality concerned the controls and feedback. Willingness to continue asked whether the rater would keep playing that version. The three ratings contributed equally to a total from 3 to 30. A group's preference was defined by its higher mean total for a game.
 
 For humans, I also subtracted each person's original total from that person's modified total. This preserves the pairing when a participant tends to score every game high or low. AI sessions each played one version, so the corresponding AI difference compares two independent five-trial means. An agent's willingness to continue was a judgment given at the stopping point. The experiment did not measure how long either group would keep playing voluntarily.
-
-Of the 40 scored AI trials, 39 reached the round goal. Modified Retroban trial T39 reached the time limit and counted because the agent had played the assigned game. The first attempt at Gem Match trial T40 experienced a model-service delay longer than the remaining play window. The decision to repeat the slot was recorded before either response was available. Only the fresh session's score entered the formal results.
-
-{{< pagebreak >}}
 
 # Results
 
@@ -285,8 +290,6 @@ Water Sort and Retroban both gained half a point in the human mean, despite diff
 All five AI trials of modified Water Sort produced a total of 25. The original received four scores of 25 and one of 24. A single point in one session therefore accounts for the entire 0.20-point difference between the two AI means. The Retroban means tied even though the individual scores varied. Original totals ranged from 25 to 27, and modified totals ranged from 26 to 27. A tie between averages need not mean that every session gave the same score.
 
 The project's H01–H06 rating exports contain individual category scores and play order. The formal evaluation's *Trial ratings.csv* records the AI scores, stopping reasons, and transcript paths. The accompanying Quarto source includes the anonymized scores and calculates both tables.
-
-{{< pagebreak >}}
 
 # Human–AI comparison
 
