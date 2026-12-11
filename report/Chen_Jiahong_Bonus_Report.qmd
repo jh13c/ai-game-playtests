@@ -180,11 +180,11 @@ Each experiment changed one feature in a playable browser game. Two changes made
 
 In Water Sort, players sort colored liquid by selecting a source tube and then a destination. In the original, they can tell that a pour succeeded by inspecting the tubes after the move. The modified version adds a stream in the color of the transferred liquid. The stream connects the two tubes, so a player can follow a transfer even when its endpoints are several tubes apart. The question was whether seeing that path made a successful move easier to understand.
 
-Gem Match players swap adjacent gems to form matches. The original gems share one shape and differ by color. In the modified version, each color also carries a distinct symbol, such as a star or a triangle. Either cue can identify a match. Both versions allow 20 moves, keeping the move budget constant while testing whether a second visual cue helps players recognize patterns.
+In Gem Match, players swap adjacent gems to form matches. The original gems share one shape and differ by color. In the modified version, each color also carries a distinct symbol, such as a star or a triangle. Either cue can identify a match. Both versions allow 20 moves, keeping the move budget constant while testing whether a second visual cue helps players recognize patterns.
 
 In 2048, players move numbered tiles across a grid to combine tiles of equal value. The original displays the resulting arrangement immediately. In the modified version, the tiles slide into place. When two tiles merge, their original values travel into the destination cell before the sum appears. A player can follow which pair produced a new tile, particularly when one move makes two merges.
 
-Players steer a character through a maze in Retroban, pushing crates onto goals. The modified board adds four clickable or tappable arrows below the puzzle. Each press attempts one ordinary step or push. The existing keyboard controls are available in both versions. The benefit of the new pad could therefore depend on how a player chooses to move.
+In Retroban, players steer a character through a maze to push crates onto goals. The modified board adds four clickable or tappable arrows below the puzzle. Each press attempts one ordinary step or push. The existing keyboard controls are available in both versions. The benefit of the new pad could therefore depend on how a player chooses to move.
 
 # Experimental procedure
 
@@ -289,9 +289,9 @@ cat("```{=typst}\n#figure(\n",
 
 In Water Sort, the animated pour raised the mean total from 21.67 to 22.17 for people and from 24.80 to 25.00 for the AI. Four original AI trials scored 25 and one scored 24. All five trials of the animated pour scored 25. The small human gain masks a wider spread in Table 2. Four players rated the animation one to three points higher, one gave both versions the same total, and one rated the animation five points lower.
 
-Adding symbols to Gem Match lowered the human mean from 22.67 to 21.50, while the AI mean rose from 23.40 to 24.00. Four players scored the marked gems lower and two gave identical totals. Three of the decreases were one point each, and the fourth was four points.
+In Gem Match, adding symbols lowered the human mean from 22.67 to 21.50, while the AI mean rose from 23.40 to 24.00. Four players scored the marked gems lower and two gave identical totals. Three of the decreases were one point each, and the fourth was four points.
 
-Sliding tiles in 2048 produced the largest human gain of the four games. The human mean rose from 23.50 to 25.17, with functionality showing the largest increase, from 8.00 to 9.17. The AI mean also rose, from 26.60 to 27.00. Four players scored the sliding tiles two or three points higher, and the other two gave the versions equal totals.
+In 2048, sliding tiles produced the largest human gain of the four games. The human mean rose from 23.50 to 25.17, with functionality showing the largest increase, from 8.00 to 9.17. The AI mean also rose, from 26.60 to 27.00. Four players scored the sliding tiles two or three points higher, and the other two gave the versions equal totals.
 
 In Retroban, the arrow pad raised the human mean from 21.17 to 21.67. The AI mean was 26.60 for both versions. Although the human mean rose by the same half point as in Water Sort, five Retroban players gave the versions equal totals. One player's three-point increase accounted for the entire difference.
 
